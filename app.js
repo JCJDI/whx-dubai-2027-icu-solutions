@@ -1665,9 +1665,8 @@ function init() {
   bindEvents();
   resetIdleTimer();
 
-  if (window.location.search.includes("screensaver=1")) {
-    activateScreensaver();
-  }
+  // Open on the screensaver home screen; tap to enter the main app
+  activateScreensaver();
 }
 
 init();
