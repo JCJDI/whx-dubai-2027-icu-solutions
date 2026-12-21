@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BIOLIGHT MEDITECH — WHX DUBAI 2027 (STAND N27.B30)
+ * BIOLIGHT MEDITECH — COMPREHENSIVE ICU SOLUTIONS
  * Offline Interactive Critical Care Touchscreen Application
  *
  * EDITABLE CONFIGURATION & CONTENT JSON
@@ -11,9 +11,7 @@
 
 const EXHIBITION_CONFIG = {
   idleTimeoutMs: 60000, // 60 seconds before idle screensaver activates
-  screensaverCycleMs: 5000, // 5 seconds per module highlight in screensaver
-  stand: "Stand N27.B30",
-  event: "WHX Dubai 2027 | 25–28 Jan 2027 | Dubai Exhibition Centre (DEC), Expo City Dubai"
+  screensaverCycleMs: 5000 // 5 seconds per module highlight in screensaver
 };
 
 /**
@@ -29,7 +27,7 @@ const SCREENSAVER_HUD_SETS = [
   [
     { title: "DIAGNOSTIC GASES", sub: "EtCO2 · AG MAC · BioView C100", color: "blue" },
     { title: "CARDIAC & RM", sub: "12-Lead ECG · 27 ARR · Artema", color: "orange" },
-    { title: "BIOVISION CMS", sub: "64 Beds · 240h · Gateway HL7", color: "green" },
+    { title: "BIOVISION CMS", sub: "LAN / Wi-Fi · 64 Beds · HL7 Export", color: "green" },
     { title: "NMT & OXIMETRY", sub: "AMG/EMG · Masimo SpO2 · RRP", color: "blue" }
   ],
   [
@@ -307,7 +305,7 @@ const CLINICAL_MODULES = [
       contain: true
     },
     tagline:
-      "Automated bedside input-output tracking and fluid responsiveness visualization connecting BioFusion P, S & M pumps and UM100 urine monitoring via BioLink.",
+      "BioFluid transforms raw infusion and urine data into actionable insights, making fluid balance management visual, intuitive, and reliable.",
     keyParameters: [
       "Fluid I/O Balance",
       "Net Gain (mL)",
@@ -336,6 +334,7 @@ const CLINICAL_MODULES = [
         "Automated ICU fluid management connecting BioFusion P300 infusion pumps and UM100 urine output via BioLink into AnyView P Series BioFluid™ View & Trends."
     },
     gallery: [
+      { src: "./assets/biofluid-icu-scene.jpg", caption: "BioFluid™ Bedside Clinical Setup — AnyView P Series, BioFusion Pump Stack & UM100 Connected via BioLink" },
       { src: "./assets/prod-biofluid-ecosystem.png", caption: "BioFluid™ Ecosystem — Patient Monitor, BioFusion Pumps & UM100 Urine Monitor" },
       { src: "./assets/biofluid-overview.jpg", caption: "AnyView P22 — BioFluid™ Balance, Input/Output & Fluid Responsiveness" },
       { src: "./assets/biofluid-trends.jpg", caption: "BioFluid™ View & 72h Trends with Alarm Statistics" }
@@ -400,21 +399,26 @@ const WORKFLOW_NODES = {
     heroFit: "contain",
     heroPosition: "right center",
     tagline:
-      "Bedside hub uniting BioFusion P / S / M infusion pumps and UM100 urine monitoring via BioLink to form BioFluid™, streaming complete patient data upward to BioVision CMS.",
+      "Bedside hub uniting BioFusion P / S / M infusion pumps and UM100 urine monitoring via BioLink to form BioFluid™, streaming complete patient data to BioVision CMS over LAN / Wi-Fi via BLT Private Protocol.",
     streams: [
       "BioFusion Intake via BioLink",
       "UM100 UOI via BioLink",
       "BioFluid™ View & 72h Trends",
       "10-ch IBP & 12-Lead ECG / RM",
-      "BIOLIGHT Gateway (HL7)",
-      "BioVision CMS Data Stream"
+      "LAN / Wi-Fi to BioVision CMS",
+      "BLT Private Protocol"
     ],
     benefits: [
       "Combines with BioFusion P / S / M pumps and UM100 urine monitoring to establish the integrated BioFluid™ closed-loop fluid balance solution.",
       "Correlates infusion rates and urine output directly against PPV, CVP, ART, and HR across a 72-hour bedside window.",
-      "Transmits unified vital signs, waveforms, alarms, and fluid balance charts over wired/Wi-Fi LAN to BioVision CMS and HIS / EMR."
+      "Transmits unified vital signs, waveforms, alarms, and fluid balance charts over wired LAN or Wi-Fi via BLT Private Protocol directly to BioVision CMS."
     ],
-    relatedModules: ["hemodynamics", "cardiac-respiratory", "cns-activity", "biofluid"]
+    relatedModules: ["hemodynamics", "cardiac-respiratory", "cns-activity", "biofluid"],
+    brochureAction: {
+      type: "module-modal",
+      label: "View BioFluid™ Visuals & QR",
+      moduleId: "biofluid"
+    }
   },
   biofusion: {
     id: "biofusion",
@@ -437,7 +441,12 @@ const WORKFLOW_NODES = {
       "Smart infusion alerts (Syringe Near Empty) and safety limits synchronize with bedside monitor alarm views.",
       "Eliminates manual intake charting as a core pillar of the BioFluid™ bedside solution."
     ],
-    relatedModules: ["biofluid", "hemodynamics"]
+    relatedModules: ["biofluid", "hemodynamics"],
+    brochureAction: {
+      type: "module-modal",
+      label: "View BioFluid™ Visuals & QR",
+      moduleId: "biofluid"
+    }
   },
   "biofluid-system": {
     id: "biofluid-system",
@@ -457,9 +466,61 @@ const WORKFLOW_NODES = {
     benefits: [
       "Replaces manual measuring cylinders and paper clipboards with precision automated bedside urine output tracking.",
       "Pairs Urine Output Index (UOI) trends with BioFusion intake, PPV, and CVP on AnyView P Series to guide fluid responsiveness.",
-      "Automatically forwards hourly output and Net Gain balances through the monitor to BioVision CMS and EMR."
+      "Automatically forwards hourly output and Net Gain balances through AnyView P Series to BioVision CMS, and onward to EMR via Standard HL7."
     ],
-    relatedModules: ["biofluid", "hemodynamics"]
+    relatedModules: ["biofluid", "hemodynamics"],
+    brochureAction: {
+      type: "module-modal",
+      label: "View BioFluid™ Visuals & QR",
+      moduleId: "biofluid"
+    }
+  },
+  biolink: {
+    id: "biolink",
+    role: "ONE HUB · MULTIPLE DEVICES",
+    title: "BioLink — 4-Port Connectivity Hub",
+    heroImage: "./assets/wf-icon-biolink.png",
+    heroFit: "contain",
+    heroPosition: "right center",
+    tagline:
+      "BioLink enables real-time data transmission between compatible medical devices and Biolight patient monitors, bringing clinical data together to support integrated patient monitoring.",
+    streams: [
+      "Real-Time Data Transfer",
+      "RJ45 Connector (4-Port)",
+      "Multi-Device Compatibility",
+      "Infusion & Syringe Pumps",
+      "Urine Monitor (UM100)",
+      "Ventilator & Anesthesia Machine"
+    ],
+    benefits: [
+      "Consolidated Parameter Display: View parameters from connected medical devices directly on the Biolight patient monitor.",
+      "Multi-Device Connectivity: 4-port RJ45 communication hub connecting compatible devices across infusion, urine, ventilator, and anesthesia categories.",
+      "Simplified Data Visibility: Access connected multi-brand device parameters from a single bedside monitoring screen."
+    ],
+    compatibleBrands: [
+      {
+        brand: "Biolight",
+        models: "Syringe Pump: S300, P300 · Infusion Pump: S500, P500 · Urine Monitor: UM100"
+      },
+      {
+        brand: "Löwenstein Medical",
+        models: "Anesthesia: LeonPlus, Leon · Ventilator: Leoni Plus series, Charisma, NI60, ELISA series"
+      },
+      {
+        brand: "Penlon",
+        models: "Anesthesia Machine: Prima 460"
+      }
+    ],
+    compatibleNote:
+      "More to come — Designed for all brands connectivity. Ready for development, open for cooperation.",
+    relatedModules: ["biofluid", "cardiac-respiratory", "diagnostic-gases", "hemodynamics"],
+    brochureAction: {
+      type: "image",
+      label: "View BioLink Brochure",
+      badge: "BIOLINK V2-2026 BROCHURE",
+      title: "BioLink — Seamless Interconnectivity",
+      src: "./assets/brochure-biolink.jpg"
+    }
   },
   "central-station": {
     id: "central-station",
@@ -469,21 +530,25 @@ const WORKFLOW_NODES = {
     heroFit: "contain",
     heroPosition: "right center",
     tagline:
-      "Centralized wired or Wi-Fi LAN vital-sign surveillance (BioStation, BioViewer, BioMobile Viewer) receiving bedside monitor data for up to 64 beds across 1–4 displays with HL7 integration.",
+      "Centralized surveillance (BioStation, BioViewer, BioMobile Viewer) receiving bedside monitor data over LAN / Wi-Fi via BLT Private Protocol for up to 64 beds, with Standard HL7 export to HIS, EMR, PICIS, and PDMS.",
     streams: [
+      "LAN / Wi-Fi (BLT Private Protocol)",
       "Up to 64 Devices (P / S / NM / A / Q)",
       "1–4 Screens (36–64 Beds)",
       "240h Full Disclosure & Trends",
       "1000 Alarm Events & 300 Patients",
-      "48h OxyCRG & 24h ECG / ST / ARR",
-      "BIOLIGHT Gateway (HL7 / HIS / EMR)"
+      "Standard HL7 → HIS / EMR / PICIS / PDMS"
     ],
     benefits: [
-      "Receives continuous patient monitor telemetry (up to 36 beds on 1–2 screens or 64 beds on 3–4 screens) across nursing groups and remote viewers.",
+      "Receives continuous bedside telemetry over LAN or Wi-Fi using BLT Private Protocol (up to 36 beds on 1–2 screens or 64 beds on 3–4 screens).",
       "Stores 240 hours of full-disclosure waveforms and trends, 1000 NIBP / 720 C.O. / 1000 alarm events, 48h OxyCRG, and 300 discharged patient records.",
-      "Supports Night, Privacy, and Standby modes plus original HL7 export via BIOLIGHT Gateway to HIS, EMR, PICIS, and PDMS."
+      "Supports Night, Privacy, and Standby modes and exports standardized HL7 data from BioVision CMS to HIS, EMR, PICIS, and PDMS."
     ],
-    relatedModules: ["cardiac-respiratory", "biofluid", "hemodynamics"]
+    relatedModules: ["cardiac-respiratory", "biofluid", "hemodynamics"],
+    brochureAction: {
+      type: "qr-modal",
+      label: "Scan Digital Catalog QR"
+    }
   }
 };
 
@@ -640,7 +705,19 @@ const dom = {
   wfDetailTagline: document.getElementById("wf-detail-tagline"),
   wfDetailStreams: document.getElementById("wf-detail-streams"),
   wfDetailBenefits: document.getElementById("wf-detail-benefits"),
+  wfCompatCard: document.getElementById("wf-compat-card"),
+  wfCompatList: document.getElementById("wf-compat-list"),
   wfDetailModules: document.getElementById("wf-detail-modules"),
+  wfBrochureBtn: document.getElementById("wf-brochure-btn"),
+  wfBrochureLabel: document.getElementById("wf-brochure-label"),
+  btnRenalVisuals: document.getElementById("btn-renal-visuals"),
+  brochureViewerModal: document.getElementById("brochure-viewer-modal"),
+  bvBadge: document.getElementById("bv-badge"),
+  bvTitle: document.getElementById("bv-title"),
+  bvStage: document.getElementById("bv-stage"),
+  bvImg: document.getElementById("bv-img"),
+  bvZoomBtn: document.getElementById("bv-zoom-btn"),
+  bvCloseBtn: document.getElementById("bv-close-btn"),
 
   modalBackdrop: document.getElementById("brochure-modal"),
   modalClose: document.getElementById("modal-close"),
@@ -664,6 +741,9 @@ const dom = {
   qrQuickModal: document.getElementById("qr-quick-modal"),
   qrQuickClose: document.getElementById("qr-quick-close"),
   qrQuickDone: document.getElementById("qr-quick-done"),
+  btnOpenContactWall: document.getElementById("btn-open-contact-wall"),
+  contactWallModal: document.getElementById("contact-wall-modal"),
+  contactWallFrame: document.getElementById("contact-wall-frame"),
 
   screensaver: document.getElementById("screensaver"),
   ssOrganBeacon: document.getElementById("ss-organ-beacon"),
@@ -873,10 +953,11 @@ function selectWorkflowNode(nodeId, skipAnimation = false) {
 
   // Highlight relevant data streams
   const streamMap = {
-    biofusion: ["stream-biofusion"],
-    "biofluid-system": ["stream-biofluid-wf"],
-    "central-station": ["stream-central"],
-    "monitor-hub": ["stream-biofusion", "stream-biofluid-wf", "stream-central"]
+    biofusion: ["stream-biofusion", "stream-biolink-hub"],
+    "biofluid-system": ["stream-biofluid-wf", "stream-biolink-hub"],
+    biolink: ["stream-biofusion", "stream-biofluid-wf", "stream-biolink-hub"],
+    "central-station": ["stream-central", "stream-hl7-export"],
+    "monitor-hub": ["stream-biofusion", "stream-biofluid-wf", "stream-biolink-hub", "stream-central"]
   };
   const highlightedIds = streamMap[nodeData.id] || [];
   document.querySelectorAll(".data-stream").forEach((path) => {
@@ -908,6 +989,43 @@ function selectWorkflowNode(nodeId, skipAnimation = false) {
       li.textContent = benefit;
       dom.wfDetailBenefits.appendChild(li);
     });
+
+    if (dom.wfCompatCard && dom.wfCompatList) {
+      if (Array.isArray(nodeData.compatibleBrands) && nodeData.compatibleBrands.length > 0) {
+        dom.wfCompatList.innerHTML = "";
+        nodeData.compatibleBrands.forEach((entry) => {
+          const row = document.createElement("div");
+          row.className = "wf-compat-row";
+          const brandEl = document.createElement("div");
+          brandEl.className = "wf-compat-brand";
+          brandEl.textContent = entry.brand;
+          const modelsEl = document.createElement("div");
+          modelsEl.className = "wf-compat-models";
+          modelsEl.textContent = entry.models;
+          row.appendChild(brandEl);
+          row.appendChild(modelsEl);
+          dom.wfCompatList.appendChild(row);
+        });
+        if (nodeData.compatibleNote) {
+          const noteEl = document.createElement("div");
+          noteEl.className = "wf-compat-note";
+          noteEl.textContent = nodeData.compatibleNote;
+          dom.wfCompatList.appendChild(noteEl);
+        }
+        dom.wfCompatCard.hidden = false;
+      } else {
+        dom.wfCompatList.innerHTML = "";
+        dom.wfCompatCard.hidden = true;
+      }
+    }
+
+    if (dom.wfBrochureBtn && dom.wfBrochureLabel) {
+      const action = nodeData.brochureAction || {
+        type: "qr-modal",
+        label: "Scan Digital Catalog QR"
+      };
+      dom.wfBrochureLabel.textContent = action.label;
+    }
 
     dom.wfDetailModules.innerHTML = "";
     nodeData.relatedModules.forEach((modId) => {
@@ -1030,7 +1148,7 @@ function switchModalTab(tabName) {
 }
 
 function renderGallerySlide() {
-  const mod = getModuleById(state.activeModuleId);
+  const mod = getModuleById(state.modalModuleId || state.activeModuleId);
   const slides = mod.gallery || [];
   if (slides.length === 0) return;
 
@@ -1047,15 +1165,16 @@ function renderGallerySlide() {
 }
 
 function stepGallery(delta) {
-  const mod = getModuleById(state.activeModuleId);
+  const mod = getModuleById(state.modalModuleId || state.activeModuleId);
   const slides = mod.gallery || [];
   if (slides.length <= 1) return;
   state.galleryIndex = (state.galleryIndex + delta + slides.length) % slides.length;
   renderGallerySlide();
 }
 
-function openBrochureModal() {
-  const mod = getModuleById(state.activeModuleId);
+function openBrochureModalForModule(moduleId) {
+  const mod = getModuleById(moduleId);
+  state.modalModuleId = mod.id;
   state.modalOpen = true;
   state.galleryIndex = 0;
 
@@ -1065,12 +1184,14 @@ function openBrochureModal() {
   dom.modalPdfName.textContent = mod.brochure.pdfName;
   dom.modalPdfPath.textContent = mod.brochure.pdfPath;
 
-  if (mod.brochure.pdfAvailable) {
-    dom.modalPdfLink.href = mod.brochure.pdfPath;
-    dom.modalPdfLink.hidden = false;
-  } else {
-    dom.modalPdfLink.href = "#";
-    dom.modalPdfLink.hidden = true;
+  if (dom.modalPdfLink) {
+    if (mod.brochure.pdfAvailable) {
+      dom.modalPdfLink.href = mod.brochure.pdfPath;
+      dom.modalPdfLink.hidden = false;
+    } else {
+      dom.modalPdfLink.href = "#";
+      dom.modalPdfLink.hidden = true;
+    }
   }
 
   renderGallerySlide();
@@ -1078,6 +1199,53 @@ function openBrochureModal() {
 
   dom.modalBackdrop.hidden = false;
   dom.modalClose.focus();
+}
+
+function openBrochureModal() {
+  openBrochureModalForModule(state.activeModuleId);
+}
+
+function openBrochureImageViewer({ badge, title, src }) {
+  if (!dom.brochureViewerModal || !dom.bvImg) return;
+  if (dom.bvBadge) dom.bvBadge.textContent = badge || "PRODUCT BROCHURE";
+  if (dom.bvTitle) dom.bvTitle.textContent = title || "Product Brochure";
+  dom.bvImg.src = src;
+  dom.bvImg.alt = title || "Product Brochure";
+  if (dom.bvStage) {
+    dom.bvStage.classList.remove("is-zoomed");
+    dom.bvStage.scrollTop = 0;
+    dom.bvStage.scrollLeft = 0;
+  }
+  if (dom.bvZoomBtn) {
+    dom.bvZoomBtn.textContent = "Zoom In";
+    dom.bvZoomBtn.setAttribute("aria-pressed", "false");
+  }
+  dom.brochureViewerModal.hidden = false;
+  document.documentElement.classList.add("is-screensaver-open");
+  document.body.classList.add("is-screensaver-open");
+  if (dom.bvCloseBtn) dom.bvCloseBtn.focus();
+  resetIdleTimer();
+}
+
+function closeBrochureImageViewer() {
+  if (!dom.brochureViewerModal) return;
+  dom.brochureViewerModal.hidden = true;
+  if (dom.bvStage) dom.bvStage.classList.remove("is-zoomed");
+  if (
+    !state.screensaverActive &&
+    (!dom.contactWallModal || dom.contactWallModal.hidden)
+  ) {
+    document.documentElement.classList.remove("is-screensaver-open");
+    document.body.classList.remove("is-screensaver-open");
+  }
+  resetIdleTimer();
+}
+
+function toggleBrochureZoom() {
+  if (!dom.bvStage || !dom.bvZoomBtn) return;
+  const zoomed = dom.bvStage.classList.toggle("is-zoomed");
+  dom.bvZoomBtn.textContent = zoomed ? "Fit to Screen" : "Zoom In";
+  dom.bvZoomBtn.setAttribute("aria-pressed", String(zoomed));
 }
 
 function closeBrochureModal() {
@@ -1094,6 +1262,30 @@ function openQuickQrModal() {
 function closeQuickQrModal() {
   if (!dom.qrQuickModal) return;
   dom.qrQuickModal.hidden = true;
+}
+
+function openContactWallModal() {
+  if (!dom.contactWallModal || !dom.contactWallFrame) return;
+  closeQuickQrModal();
+  dom.contactWallModal.hidden = false;
+  document.documentElement.classList.add("is-screensaver-open");
+  document.body.classList.add("is-screensaver-open");
+  if (!dom.contactWallFrame.getAttribute("src")) {
+    dom.contactWallFrame.setAttribute("src", dom.contactWallFrame.dataset.src);
+  } else if (dom.contactWallFrame.contentWindow) {
+    dom.contactWallFrame.contentWindow.postMessage({ type: "contact-wall-fit" }, "*");
+  }
+  resetIdleTimer();
+}
+
+function closeContactWallModal() {
+  if (!dom.contactWallModal) return;
+  dom.contactWallModal.hidden = true;
+  if (!state.screensaverActive) {
+    document.documentElement.classList.remove("is-screensaver-open");
+    document.body.classList.remove("is-screensaver-open");
+  }
+  resetIdleTimer();
 }
 
 /* ============================================================================
@@ -1176,6 +1368,9 @@ function activateScreensaver() {
 
   renderScreensaverSpotlight();
   renderScreensaverHudChips(state.screensaverHudSetIndex, false);
+  dom.screensaver.scrollTop = 0;
+  document.documentElement.classList.add("is-screensaver-open");
+  document.body.classList.add("is-screensaver-open");
   dom.screensaver.hidden = false;
   dom.screensaver.setAttribute("aria-hidden", "false");
   requestAnimationFrame(() => {
@@ -1208,6 +1403,8 @@ function dismissScreensaver(event) {
 
   dom.screensaver.classList.remove("is-visible");
   dom.screensaver.setAttribute("aria-hidden", "true");
+  document.documentElement.classList.remove("is-screensaver-open");
+  document.body.classList.remove("is-screensaver-open");
   setTimeout(() => {
     if (!state.screensaverActive) {
       dom.screensaver.hidden = true;
@@ -1270,6 +1467,8 @@ function bindEvents() {
       e.stopPropagation();
       if (state.modalOpen) closeBrochureModal();
       closeQuickQrModal();
+      closeContactWallModal();
+      closeBrochureImageViewer();
       activateScreensaver();
     });
   }
@@ -1298,6 +1497,17 @@ function bindEvents() {
       if (e.target === dom.qrQuickModal) closeQuickQrModal();
     });
   }
+  if (dom.btnOpenContactWall) {
+    dom.btnOpenContactWall.addEventListener("click", openContactWallModal);
+  }
+  window.addEventListener("message", (e) => {
+    if (!e.data) return;
+    if (e.data.type === "contact-wall-close") {
+      closeContactWallModal();
+    } else if (e.data.type === "contact-wall-activity" && !state.screensaverActive) {
+      resetIdleTimer();
+    }
+  });
   if (dom.btnFullscreen) {
     dom.btnFullscreen.addEventListener("click", toggleFullscreen);
   }
@@ -1327,6 +1537,36 @@ function bindEvents() {
   });
 
   dom.btnBrochure.addEventListener("click", openBrochureModal);
+  if (dom.wfBrochureBtn) {
+    dom.wfBrochureBtn.addEventListener("click", () => {
+      const nodeData = WORKFLOW_NODES[state.activeWorkflowId] || WORKFLOW_NODES["monitor-hub"];
+      const action = nodeData.brochureAction || { type: "qr-modal" };
+      if (action.type === "image") {
+        openBrochureImageViewer(action);
+      } else if (action.type === "module-modal") {
+        openBrochureModalForModule(action.moduleId || "biofluid");
+      } else {
+        openQuickQrModal();
+      }
+    });
+  }
+  if (dom.btnRenalVisuals) {
+    dom.btnRenalVisuals.addEventListener("click", () => openBrochureModalForModule("renal-care"));
+  }
+  if (dom.bvCloseBtn) {
+    dom.bvCloseBtn.addEventListener("click", closeBrochureImageViewer);
+  }
+  if (dom.bvZoomBtn) {
+    dom.bvZoomBtn.addEventListener("click", toggleBrochureZoom);
+  }
+  if (dom.bvImg) {
+    dom.bvImg.addEventListener("click", toggleBrochureZoom);
+  }
+  if (dom.brochureViewerModal) {
+    dom.brochureViewerModal.addEventListener("click", (e) => {
+      if (e.target === dom.brochureViewerModal) closeBrochureImageViewer();
+    });
+  }
   if (dom.detailProductCard) {
     dom.detailProductCard.addEventListener("click", openBrochureModal);
   }
@@ -1342,6 +1582,8 @@ function bindEvents() {
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      if (dom.brochureViewerModal && !dom.brochureViewerModal.hidden) closeBrochureImageViewer();
+      if (dom.contactWallModal && !dom.contactWallModal.hidden) closeContactWallModal();
       if (state.modalOpen) closeBrochureModal();
       if (dom.qrQuickModal && !dom.qrQuickModal.hidden) closeQuickQrModal();
     }

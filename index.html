@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CONNECTING EVERY MOMENT OF CRITICAL CARE | WHX Dubai 2027</title>
+  <title>CONNECTING EVERY MOMENT OF CRITICAL CARE | Biolight ICU Solutions</title>
   <link rel="icon" type="image/png" href="./assets/blt-logo.png" />
   <link rel="apple-touch-icon" href="./assets/blt-logo.png" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -389,7 +389,7 @@
           <div class="workflow-canvas-card">
             <div class="stage-hud-top">
               <span class="hud-chip">CONNECTED BEDSIDE ECOSYSTEM</span>
-              <span class="hud-instruction">BioFusion pumps &amp; UM100 connect to AnyView P Series to form BioFluid™, streaming data to BioVision CMS</span>
+              <span class="hud-instruction">BioFluid™ (BioFusion &amp; UM100 → AnyView P Series) streams via LAN/Wi-Fi (BLT Private Protocol) to BioVision CMS, exporting to HIS / EMR via Standard HL7</span>
             </div>
 
             <div class="workflow-svg-wrap">
@@ -487,27 +487,30 @@
                   <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                     <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#009944" />
                   </marker>
+                  <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1565c0" />
+                  </marker>
 
-                  <clipPath id="clipThumb1"><rect x="34" y="103" width="80" height="96" rx="12" /></clipPath>
-                  <clipPath id="clipThumb2"><rect x="34" y="361" width="80" height="96" rx="12" /></clipPath>
-                  <clipPath id="clipThumb3"><rect x="362" y="194" width="186" height="90" rx="12" /></clipPath>
-                  <clipPath id="clipThumb4"><rect x="716" y="204" width="212" height="86" rx="12" /></clipPath>
+                  <clipPath id="clipThumb1"><rect x="32" y="103" width="68" height="96" rx="12" /></clipPath>
+                  <clipPath id="clipThumb2"><rect x="32" y="361" width="68" height="96" rx="12" /></clipPath>
+                  <clipPath id="clipThumb3"><rect x="396" y="194" width="174" height="90" rx="12" /></clipPath>
+                  <clipPath id="clipThumb4"><rect x="736" y="156" width="196" height="84" rx="12" /></clipPath>
                 </defs>
 
                 <!-- Technical Dot-Grid & Dual Holographic Light Fields -->
                 <rect x="4" y="4" width="952" height="552" rx="22" fill="url(#wfDotGrid)" opacity="0.65" />
-                <circle cx="455" cy="280" r="245" fill="url(#hubGlow)" />
-                <circle cx="822" cy="280" r="195" fill="url(#cmsGlow)" />
-                <circle class="wf-radar-outer" cx="455" cy="280" r="224" stroke="rgba(21,101,192,0.22)" stroke-width="1.1" stroke-dasharray="10 10" />
-                <circle class="wf-radar-inner" cx="455" cy="280" r="184" stroke="rgba(235,110,31,0.26)" stroke-width="1.1" stroke-dasharray="4 8" />
+                <circle cx="483" cy="280" r="245" fill="url(#hubGlow)" />
+                <circle cx="834" cy="295" r="195" fill="url(#cmsGlow)" />
+                <circle class="wf-radar-outer" cx="483" cy="280" r="224" stroke="rgba(21,101,192,0.22)" stroke-width="1.1" stroke-dasharray="10 10" />
+                <circle class="wf-radar-inner" cx="483" cy="280" r="184" stroke="rgba(235,110,31,0.26)" stroke-width="1.1" stroke-dasharray="4 8" />
 
                 <!-- Grouped Liquid-Glass BioFluid Bedside Solution Chamber -->
                 <g aria-hidden="true">
-                  <rect class="biofluid-group-box" x="12" y="30" width="566" height="500" rx="26" />
+                  <rect class="biofluid-group-box" x="12" y="30" width="584" height="500" rx="26" />
                   <path class="biofluid-corner" d="M 12 68 V 56 A 26 26 0 0 1 38 30 H 46" />
-                  <path class="biofluid-corner" d="M 540 30 H 552 A 26 26 0 0 1 578 56 V 68" />
+                  <path class="biofluid-corner" d="M 558 30 H 570 A 26 26 0 0 1 596 56 V 68" />
                   <path class="biofluid-corner" d="M 12 492 V 504 A 26 26 0 0 0 38 530 H 50" />
-                  <path class="biofluid-corner" d="M 540 530 H 552 A 26 26 0 0 0 578 504 V 492" />
+                  <path class="biofluid-corner" d="M 558 530 H 570 A 26 26 0 0 0 596 504 V 492" />
                   <g filter="url(#cardShadow)">
                     <rect class="biofluid-group-pill" x="30" y="16" width="256" height="28" rx="14" />
                     <circle cx="47" cy="30" r="4" fill="#eb6e1f" filter="url(#pulseGlow)" />
@@ -517,103 +520,133 @@
 
                 <!-- Dual-Layer Fiber-Optic Data Conduits -->
                 <g class="data-streams">
-                  <path class="data-rail data-rail--orange" d="M 276 150 C 314 150, 308 244, 338 244" />
-                  <path class="data-rail data-rail--orange" d="M 276 410 C 314 410, 308 316, 338 316" />
-                  <path class="data-rail data-rail--green" d="M 566 280 L 690 280" />
+                  <path class="data-rail data-rail--orange" d="M 252 151 Q 304 151 304 216" />
+                  <path class="data-rail data-rail--orange" d="M 252 409 Q 304 409 304 344" />
+                  <path class="data-rail data-rail--orange" d="M 340 280 L 376 280" />
+                  <path class="data-rail data-rail--green" d="M 584 244 L 714 244" />
+                  <path class="data-rail data-rail--blue" d="M 834 324 L 834 420" />
 
-                  <path id="stream-biofusion" class="data-stream is-highlighted" d="M 276 150 C 314 150, 308 244, 338 244" marker-end="url(#arrowOrange)" />
-                  <path id="stream-biofluid-wf" class="data-stream is-highlighted" d="M 276 410 C 314 410, 308 316, 338 316" marker-end="url(#arrowOrange)" />
-                  <path id="stream-central" class="data-stream data-stream--green is-highlighted" d="M 566 280 L 690 280" marker-end="url(#arrowGreen)" />
-                  <path class="data-stream data-stream--subtle" d="M 150 214 L 150 346" />
+                  <path id="stream-biofusion" class="data-stream is-highlighted" d="M 252 151 Q 304 151 304 216" marker-end="url(#arrowOrange)" />
+                  <path id="stream-biofluid-wf" class="data-stream is-highlighted" d="M 252 409 Q 304 409 304 344" marker-end="url(#arrowOrange)" />
+                  <path id="stream-biolink-hub" class="data-stream is-highlighted" d="M 340 280 L 376 280" marker-end="url(#arrowOrange)" />
+                  <path id="stream-central" class="data-stream data-stream--green is-highlighted" d="M 584 244 L 714 244" marker-end="url(#arrowGreen)" />
+                  <path id="stream-hl7-export" class="data-stream data-stream--blue is-highlighted" d="M 834 324 L 834 420" marker-end="url(#arrowBlue)" />
+                  <path class="data-stream data-stream--subtle" d="M 138 214 L 138 346" />
                 </g>
 
                 <!-- Staggered Luminous Fiber-Optic Signal Pulses -->
                 <g class="signal-pulses" aria-hidden="true">
-                  <circle r="4.5" fill="#eb6e1f" filter="url(#pulseGlow)">
-                    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 276 150 C 314 150, 308 244, 338 244" />
+                  <circle r="4.2" fill="#eb6e1f" filter="url(#pulseGlow)">
+                    <animateMotion dur="2.1s" repeatCount="indefinite" path="M 252 151 Q 304 151 304 216" />
                   </circle>
-                  <circle r="3.2" fill="#ffa35c" filter="url(#pulseGlow)">
-                    <animateMotion dur="2.2s" begin="-1.1s" repeatCount="indefinite" path="M 276 150 C 314 150, 308 244, 338 244" />
+                  <circle r="3.0" fill="#ffa35c" filter="url(#pulseGlow)">
+                    <animateMotion dur="2.1s" begin="-1.05s" repeatCount="indefinite" path="M 252 151 Q 304 151 304 216" />
                   </circle>
-                  <circle r="4.5" fill="#eb6e1f" filter="url(#pulseGlow)">
-                    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 276 410 C 314 410, 308 316, 338 316" />
+                  <circle r="4.2" fill="#eb6e1f" filter="url(#pulseGlow)">
+                    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 252 409 Q 304 409 304 344" />
                   </circle>
-                  <circle r="3.2" fill="#ffa35c" filter="url(#pulseGlow)">
-                    <animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M 276 410 C 314 410, 308 316, 338 316" />
+                  <circle r="3.0" fill="#ffa35c" filter="url(#pulseGlow)">
+                    <animateMotion dur="2.2s" begin="-1.1s" repeatCount="indefinite" path="M 252 409 Q 304 409 304 344" />
+                  </circle>
+                  <circle r="3.8" fill="#eb6e1f" filter="url(#pulseGlow)">
+                    <animateMotion dur="1.4s" repeatCount="indefinite" path="M 340 280 L 376 280" />
                   </circle>
                   <circle r="4.5" fill="#009944" filter="url(#pulseGlow)">
-                    <animateMotion dur="2.1s" repeatCount="indefinite" path="M 566 280 L 690 280" />
+                    <animateMotion dur="2.1s" repeatCount="indefinite" path="M 584 244 L 714 244" />
                   </circle>
                   <circle r="3.2" fill="#4ade80" filter="url(#pulseGlow)">
-                    <animateMotion dur="2.1s" begin="-1.05s" repeatCount="indefinite" path="M 566 280 L 690 280" />
+                    <animateMotion dur="2.1s" begin="-1.05s" repeatCount="indefinite" path="M 584 244 L 714 244" />
+                  </circle>
+                  <circle r="4.2" fill="#1565c0" filter="url(#pulseGlow)">
+                    <animateMotion dur="2.1s" repeatCount="indefinite" path="M 834 324 L 834 420" />
+                  </circle>
+                  <circle r="3.0" fill="#60a5fa" filter="url(#pulseGlow)">
+                    <animateMotion dur="2.1s" begin="-1.05s" repeatCount="indefinite" path="M 834 324 L 834 420" />
                   </circle>
                 </g>
 
                 <!-- NODE 1: BioFusion P / S / M Infusion System (Top Left) -->
                 <g class="wf-node" data-wf="biofusion" role="button" tabindex="0" aria-label="BioFusion P, S, and M Series Infusion System" filter="url(#cardShadow)">
-                  <rect class="wf-card" x="24" y="88" width="252" height="126" rx="18" />
-                  <rect class="wf-sheen" x="25" y="89" width="250" height="52" rx="17" />
-                  <rect class="wf-thumb-bg" x="34" y="103" width="80" height="96" rx="12" />
-                  <image href="./assets/wf-icon-biofusion.png?v=4" x="36" y="105" width="76" height="92" preserveAspectRatio="xMidYMid meet" clip-path="url(#clipThumb1)" />
-                  <text class="wf-kicker" x="124" y="118">INPUT CHANNEL</text>
-                  <text class="wf-title" x="124" y="141">BioFusion P / S / M</text>
-                  <text class="wf-sub" x="124" y="163">Infusion &amp; Syringe</text>
-                  <text class="wf-pill" x="124" y="186">BioLink Rate Sync</text>
-                  <circle class="wf-status-dot wf-status-dot--orange" cx="258" cy="106" r="3.6" />
+                  <rect class="wf-card" x="24" y="88" width="228" height="126" rx="18" />
+                  <rect class="wf-sheen" x="25" y="89" width="226" height="52" rx="17" />
+                  <rect class="wf-thumb-bg" x="32" y="103" width="68" height="96" rx="12" />
+                  <image href="./assets/wf-icon-biofusion.png?v=4" x="34" y="105" width="64" height="92" preserveAspectRatio="xMidYMid meet" clip-path="url(#clipThumb1)" />
+                  <text class="wf-kicker" x="108" y="118">INPUT CHANNEL</text>
+                  <text class="wf-title wf-title--side" x="108" y="141">BioFusion P / S / M</text>
+                  <text class="wf-sub" x="108" y="163">Infusion &amp; Syringe</text>
+                  <text class="wf-pill" x="108" y="186">Rate &amp; VTBI Sync</text>
+                  <circle class="wf-status-dot wf-status-dot--orange" cx="236" cy="105" r="3.6" />
                 </g>
 
                 <!-- NODE 2: UM100 Urine Output Monitor (Bottom Left) -->
                 <g class="wf-node" data-wf="biofluid-system" role="button" tabindex="0" aria-label="UM100 Urine Output Monitor" filter="url(#cardShadow)">
-                  <rect class="wf-card" x="24" y="346" width="252" height="126" rx="18" />
-                  <rect class="wf-sheen" x="25" y="347" width="250" height="52" rx="17" />
-                  <rect class="wf-thumb-bg" x="34" y="361" width="80" height="96" rx="12" />
-                  <image href="./assets/wf-icon-um100.png?v=4" x="36" y="363" width="76" height="92" preserveAspectRatio="xMidYMid meet" clip-path="url(#clipThumb2)" />
-                  <text class="wf-kicker" x="124" y="376">OUTPUT CHANNEL</text>
-                  <text class="wf-title" x="124" y="399">UM100 Monitor</text>
-                  <text class="wf-sub" x="124" y="421">Automated Urine Output</text>
-                  <text class="wf-pill" x="124" y="444">Real-Time UOI &amp; I/O</text>
-                  <circle class="wf-status-dot wf-status-dot--orange" cx="258" cy="364" r="3.6" />
+                  <rect class="wf-card" x="24" y="346" width="228" height="126" rx="18" />
+                  <rect class="wf-sheen" x="25" y="347" width="226" height="52" rx="17" />
+                  <rect class="wf-thumb-bg" x="32" y="361" width="68" height="96" rx="12" />
+                  <image href="./assets/wf-icon-um100.png?v=4" x="34" y="363" width="64" height="92" preserveAspectRatio="xMidYMid meet" clip-path="url(#clipThumb2)" />
+                  <text class="wf-kicker" x="108" y="376">OUTPUT CHANNEL</text>
+                  <text class="wf-title wf-title--side" x="108" y="399">UM100 Monitor</text>
+                  <text class="wf-sub" x="108" y="421">Automated Urine</text>
+                  <text class="wf-pill" x="108" y="444">Real-Time UOI &amp; I/O</text>
+                  <circle class="wf-status-dot wf-status-dot--orange" cx="236" cy="363" r="3.6" />
+                </g>
+
+                <!-- NODE 2B: BioLink 4-Port Hardware Bridge -->
+                <g class="wf-node wf-node--biolink" data-wf="biolink" role="button" tabindex="0" aria-label="BioLink 4-Port Bedside Integration Module" filter="url(#cardShadow)">
+                  <rect class="wf-card wf-card--biolink" x="268" y="222" width="72" height="116" rx="18" />
+                  <rect class="wf-sheen" x="269" y="223" width="70" height="44" rx="17" />
+                  <rect class="wf-thumb-bg" x="280" y="232" width="48" height="68" rx="10" />
+                  <image href="./assets/wf-icon-biolink.png" x="284" y="235" width="40" height="62" preserveAspectRatio="xMidYMid meet" />
+                  <text class="wf-biolink-title" x="304" y="315" text-anchor="middle">BioLink</text>
+                  <text class="wf-biolink-sub" x="304" y="328" text-anchor="middle">4-Port RJ45</text>
+                  <circle class="wf-status-dot wf-status-dot--orange" cx="328" cy="234" r="3" />
                 </g>
 
                 <!-- NODE 3: AnyView P Series Bedside Patient Monitor (Center Hub) -->
                 <g class="wf-node is-active" data-wf="monitor-hub" role="button" tabindex="0" aria-label="AnyView P Series Bedside Patient Monitor" filter="url(#cardShadow)">
-                  <rect class="wf-card wf-card--hub" x="344" y="164" width="222" height="232" rx="22" />
-                  <rect class="wf-sheen" x="345" y="165" width="220" height="90" rx="21" />
-                  <rect class="wf-thumb-bg" x="362" y="194" width="186" height="90" rx="12" />
-                  <image href="./assets/wf-icon-p22.png?v=4" x="366" y="197" width="178" height="84" preserveAspectRatio="xMidYMid meet" clip-path="url(#clipThumb3)" />
-                  <text class="wf-kicker" x="455" y="304" text-anchor="middle">BEDSIDE CORE HUB</text>
-                  <text class="wf-title wf-title--hub" x="455" y="329" text-anchor="middle">AnyView P Series</text>
-                  <text class="wf-sub" x="455" y="352" text-anchor="middle">P22 · P18 · P15 · P12 · P1</text>
-                  <text class="wf-pill" x="455" y="375" text-anchor="middle">BioFluid™ View &amp; Trends</text>
-                  <circle class="wf-status-dot wf-status-dot--orange" cx="548" cy="180" r="3.8" />
+                  <rect class="wf-card wf-card--hub" x="382" y="164" width="202" height="232" rx="22" />
+                  <rect class="wf-sheen" x="383" y="165" width="200" height="90" rx="21" />
+                  <rect class="wf-thumb-bg" x="396" y="194" width="174" height="90" rx="12" />
+                  <image href="./assets/wf-icon-p22.png?v=4" x="400" y="197" width="166" height="84" preserveAspectRatio="xMidYMid meet" clip-path="url(#clipThumb3)" />
+                  <text class="wf-kicker" x="483" y="304" text-anchor="middle">BEDSIDE CORE HUB</text>
+                  <text class="wf-title wf-title--hub" x="483" y="329" text-anchor="middle">AnyView P Series</text>
+                  <text class="wf-sub" x="483" y="352" text-anchor="middle">P22 · P18 · P15 · P12 · P1</text>
+                  <text class="wf-pill" x="483" y="375" text-anchor="middle">BioFluid™ View &amp; Trends</text>
+                  <circle class="wf-status-dot wf-status-dot--orange" cx="566" cy="180" r="3.8" />
                 </g>
 
-                <!-- NODE 4: BioVision Central Monitoring System (Right Center) -->
+                <!-- NODE 4: BioVision Central Monitoring System (Upper Right) -->
                 <g class="wf-node" data-wf="central-station" role="button" tabindex="0" aria-label="BioVision Central Monitoring System" filter="url(#cardShadow)">
-                  <rect class="wf-card" x="698" y="176" width="248" height="208" rx="20" />
-                  <rect class="wf-sheen" x="699" y="177" width="246" height="82" rx="19" />
-                  <rect class="wf-thumb-bg" x="716" y="204" width="212" height="86" rx="12" />
-                  <image href="./assets/wf-icon-central.png?v=4" x="720" y="207" width="204" height="80" preserveAspectRatio="xMidYMid meet" clip-path="url(#clipThumb4)" />
-                  <text class="wf-kicker" x="822" y="308" text-anchor="middle">ENTERPRISE CMS</text>
-                  <text class="wf-title" x="822" y="331" text-anchor="middle">BioVision CMS</text>
-                  <text class="wf-sub" x="822" y="353" text-anchor="middle">BioStation · BioViewer · Mobile</text>
-                  <text class="wf-pill" x="822" y="374" text-anchor="middle">HIS / EMR / PICIS / PDMS</text>
-                  <circle class="wf-status-dot wf-status-dot--green" cx="928" cy="190" r="3.8" />
+                  <rect class="wf-card" x="720" y="128" width="228" height="196" rx="20" />
+                  <rect class="wf-sheen" x="721" y="129" width="226" height="78" rx="19" />
+                  <rect class="wf-thumb-bg" x="736" y="156" width="196" height="84" rx="12" />
+                  <image href="./assets/wf-icon-central.png?v=4" x="740" y="159" width="188" height="78" preserveAspectRatio="xMidYMid meet" clip-path="url(#clipThumb4)" />
+                  <text class="wf-kicker" x="834" y="260" text-anchor="middle">ENTERPRISE CMS</text>
+                  <text class="wf-title" x="834" y="283" text-anchor="middle">BioVision CMS</text>
+                  <text class="wf-sub" x="834" y="305" text-anchor="middle">BioStation · BioViewer · Mobile</text>
+                  <circle class="wf-status-dot wf-status-dot--green" cx="930" cy="142" r="3.8" />
+                </g>
+
+                <!-- NODE 5: Downstream Hospital IT Systems (Lower Right) -->
+                <g class="wf-node wf-node--it" data-wf="central-station" role="button" tabindex="0" aria-label="Hospital Information Systems: HIS, EMR, PICIS, PDMS via Standard HL7" filter="url(#cardShadow)">
+                  <rect class="wf-card wf-card--it" x="720" y="428" width="228" height="96" rx="18" />
+                  <rect class="wf-sheen" x="721" y="429" width="226" height="38" rx="17" />
+                  <text class="wf-kicker" x="834" y="454" text-anchor="middle">HOSPITAL IT SYSTEMS</text>
+                  <text class="wf-title wf-title--it" x="834" y="479" text-anchor="middle">HIS · EMR · PICIS · PDMS</text>
+                  <text class="wf-pill wf-pill--blue" x="834" y="502" text-anchor="middle">Standard HL7 Output</text>
+                  <circle class="wf-status-dot wf-status-dot--blue" cx="930" cy="444" r="3.6" />
                 </g>
 
                 <!-- Liquid-Glass Protocol Capsules -->
                 <g class="stream-tags" filter="url(#cardShadow)">
-                  <rect x="168" y="231" width="136" height="26" rx="13" />
-                  <circle cx="183" cy="244" r="3.2" fill="#eb6e1f" />
-                  <text x="242" y="248" text-anchor="middle">BioLink · Infusion</text>
+                  <rect x="587" y="186" width="130" height="42" rx="14" />
+                  <circle cx="617" cy="201" r="3.2" fill="#009944" />
+                  <text x="659" y="205" text-anchor="middle">LAN / Wi-Fi</text>
+                  <text class="stream-tag-sub" x="652" y="220" text-anchor="middle">BLT Private Protocol</text>
 
-                  <rect x="168" y="303" width="136" height="26" rx="13" />
-                  <circle cx="183" cy="316" r="3.2" fill="#eb6e1f" />
-                  <text x="242" y="320" text-anchor="middle">BioLink · UOI Data</text>
-
-                  <rect x="568" y="240" width="128" height="26" rx="13" />
-                  <circle cx="583" cy="253" r="3.2" fill="#009944" />
-                  <text x="638" y="257" text-anchor="middle">Gateway · HL7</text>
+                  <rect x="770" y="356" width="128" height="26" rx="13" />
+                  <circle cx="787" cy="369" r="3.2" fill="#1565c0" />
+                  <text x="840" y="373" text-anchor="middle">Standard HL7</text>
                 </g>
               </svg>
             </div>
@@ -651,6 +684,14 @@
                 <ul id="wf-detail-benefits" class="clinical-list"></ul>
               </article>
 
+              <article id="wf-compat-card" class="info-card" hidden>
+                <div class="info-card-head">
+                  <span class="info-dot"></span>
+                  <h3>Compatible Medical Devices</h3>
+                </div>
+                <div id="wf-compat-list" class="wf-compat-list"></div>
+              </article>
+
               <article class="info-card">
                 <div class="info-card-head">
                   <span class="info-dot info-dot--emerald"></span>
@@ -658,6 +699,17 @@
                 </div>
                 <div id="wf-detail-modules" class="wf-module-links"></div>
               </article>
+            </div>
+
+            <div class="detail-footer">
+              <button type="button" id="wf-brochure-btn" class="brochure-btn">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                  <rect x="3.5" y="4.5" width="17" height="15" rx="2.2" stroke="currentColor" stroke-width="1.8" />
+                  <circle cx="8.8" cy="9.5" r="1.6" fill="currentColor" />
+                  <path d="M5.5 17L10.2 12.2L13.6 15.6L16.2 13L19.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span id="wf-brochure-label">View Product Visuals &amp; QR</span>
+              </button>
             </div>
           </aside>
         </div>
@@ -688,13 +740,14 @@
               </div>
             </div>
             <div class="renal-flagship-actions">
-              <a href="./assets/D800_Serie_Brochure2025-12-22.pdf" target="_blank" rel="noopener" class="brochure-btn renal-pdf-btn">
+              <button type="button" id="btn-renal-visuals" class="brochure-btn renal-pdf-btn">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
-                  <path d="M14 3H7C5.9 3 5 3.9 5 5V19C5 20.1 5.9 21 7 21H17C18.1 21 19 20.1 19 19V8L14 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
-                  <path d="M14 3V8H19" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+                  <rect x="3.5" y="4.5" width="17" height="15" rx="2.2" stroke="currentColor" stroke-width="1.8" />
+                  <circle cx="8.8" cy="9.5" r="1.6" fill="currentColor" />
+                  <path d="M5.5 17L10.2 12.2L13.6 15.6L16.2 13L19.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
-                <span>Open D800 Brochure (PDF)</span>
-              </a>
+                <span>View D800 Visuals &amp; Brochure</span>
+              </button>
               <button type="button" id="btn-renal-qr" class="renal-qr-btn">
                 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true">
                   <rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2" stroke="currentColor" stroke-width="1.9" />
@@ -736,17 +789,17 @@
       </section>
     </main>
 
-    <!-- DISCREET EXHIBITION FOOTER -->
-    <footer class="exhibition-footer">
-      <span>WHX Dubai 2027</span>
-      <span class="sep">|</span>
-      <span>25–28 Jan 2027</span>
-      <span class="sep">|</span>
-      <span>Dubai Exhibition Centre (DEC), Expo City Dubai</span>
-      <span class="sep">|</span>
-      <strong>Stand N27.B30</strong>
-      <span class="sep">|</span>
-      <span>Font: OPPO Sans</span>
+    <!-- CORPORATE FOOTER -->
+    <footer class="corporate-footer" aria-label="Corporate Copyright">
+      <div class="footer-left">
+        <span class="footer-brand-dot" aria-hidden="true"></span>
+        <span>&copy; Guangdong Biolight Meditech Co.,Ltd. All rights reserved.</span>
+      </div>
+      <div class="footer-right">
+        <span class="footer-slogan">GUARDIANS OF YOUR LIFE</span>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <span>Comprehensive ICU Solutions</span>
+      </div>
     </footer>
   </div>
 
@@ -820,16 +873,8 @@
               <code id="modal-pdf-path" class="asset-path">./assets/Biolight_PMLS_Product_Catalogue.pdf</code>
             </div>
 
-            <a id="modal-pdf-link" class="pdf-open-btn" href="#" target="_blank" rel="noopener" hidden>
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
-                <path d="M14 3H7C5.9 3 5 3.9 5 5V19C5 20.1 5.9 21 7 21H17C18.1 21 19 20.1 19 19V8L14 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-                <path d="M14 3V8H19" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-              </svg>
-              <span>Open Local PDF Brochure</span>
-            </a>
-
             <div class="booth-note">
-              Ask a Biolight specialist at <strong>Stand N27.B30</strong> for a live bedside demonstration or offline datasheet transfer.
+              Ask a Biolight specialist on site for a live bedside demonstration or offline datasheet transfer.
             </div>
           </div>
         </div>
@@ -846,14 +891,25 @@
     <div class="qr-quick-card">
       <div class="qr-quick-top">
         <img src="./assets/blt-logo.png" alt="BLT BIOLIGHT" class="qr-quick-logo" />
-        <button type="button" id="qr-quick-close" class="modal-close-btn" aria-label="Close QR modal">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
-            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </button>
+        <div class="qr-quick-top-actions">
+          <button type="button" id="btn-open-contact-wall" class="qr-contacts-btn" aria-label="Open Team Contact Wall">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.9" />
+              <path d="M3.5 18.2C3.5 15.1 6 13.2 9 13.2C12 13.2 14.5 15.1 14.5 18.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <circle cx="16.5" cy="9" r="2.4" stroke="currentColor" stroke-width="1.7" />
+              <path d="M16 13.8C18.4 14 20.5 15.5 20.5 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+            <span>Team Contacts</span>
+          </button>
+          <button type="button" id="qr-quick-close" class="modal-close-btn" aria-label="Close QR modal">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+              <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
       </div>
       <div class="qr-quick-body">
-        <span class="detail-badge">WHX DUBAI 2027 · STAND N27.B30</span>
+        <span class="detail-badge">GUARDIANS OF YOUR LIFE</span>
         <h2 id="qr-quick-title" class="qr-quick-title">Scan for Digital Product Catalog</h2>
         <p class="qr-quick-sub">Point your phone camera to browse Biolight ICU, Monitoring, Infusion &amp; Hemodialysis brochures</p>
         <div class="qr-quick-frame">
@@ -862,6 +918,41 @@
       </div>
       <div class="qr-quick-footer">
         <button type="button" id="qr-quick-done" class="modal-done-btn qr-quick-done-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN TEAM CONTACT WALL MODAL -->
+  <div id="contact-wall-modal" class="contact-wall-modal" role="dialog" aria-modal="true" aria-label="Biolight Team Contact Wall" hidden>
+    <iframe
+      id="contact-wall-frame"
+      class="contact-wall-frame"
+      data-src="./contact-wall.html?v=2"
+      title="Biolight Team Contact Wall"
+      allowfullscreen
+    ></iframe>
+  </div>
+
+  <!-- SINGLE-TAB IN-PAGE IMAGE BROCHURE LIGHTBOX -->
+  <div id="brochure-viewer-modal" class="brochure-viewer-modal" role="dialog" aria-modal="true" aria-labelledby="bv-title" hidden>
+    <div class="bv-shell">
+      <div class="bv-topbar">
+        <div class="bv-title-wrap">
+          <span id="bv-badge" class="detail-badge">PRODUCT BROCHURE</span>
+          <h2 id="bv-title" class="bv-title">BioLink — 4-Port Connectivity Hub</h2>
+        </div>
+        <div class="bv-actions">
+          <button type="button" id="bv-zoom-btn" class="bv-zoom-btn" aria-pressed="false">Zoom In</button>
+          <button type="button" id="bv-close-btn" class="bv-close-btn" aria-label="Close Brochure">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+              <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+      <div id="bv-stage" class="bv-stage">
+        <img id="bv-img" class="bv-img" src="" alt="Product Brochure" />
       </div>
     </div>
   </div>
@@ -997,6 +1088,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
