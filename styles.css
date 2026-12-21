@@ -3459,6 +3459,8 @@ body.is-screensaver-open {
   body {
     overflow-x: hidden;
     max-width: 100%;
+    background: #f4f7fb;
+    -webkit-overflow-scrolling: touch;
   }
 
   .app-shell {
@@ -3467,25 +3469,44 @@ body.is-screensaver-open {
     max-width: 100%;
   }
 
+  /* Disable heavy mobile backdrop-filter blur & giant glow layers (WeChat WebView smoothness) */
   .bg-glow {
-    width: 280px;
-    height: 280px;
+    display: none;
   }
 
-  .bg-glow--tl {
-    top: -120px;
-    left: -110px;
+  .top-bar,
+  .module-rail,
+  .module-card,
+  .anatomy-stage,
+  .telemetry-strip,
+  .detail-panel,
+  .info-card,
+  .workflow-canvas-card,
+  .wf-detail-panel,
+  .renal-flagship-card,
+  .renal-chain-panel,
+  .renal-chain-card,
+  .renal-chain-detail,
+  .corporate-footer,
+  .modal-backdrop,
+  .modal-card,
+  .qr-quick-card,
+  .brochure-viewer-modal,
+  .ss-corner,
+  .ss-badge,
+  .ss-spotlight,
+  .ss-float-chip {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 
-  .bg-glow--br {
-    bottom: -120px;
-    right: -110px;
-  }
-
-  /* Compact Mobile Top Header */
+  /* Compact Mobile Top Header (opaque white — zero scroll bleed-through) */
   .top-bar {
     padding: 10px 12px;
     gap: 10px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
   }
 
   .brand-cluster {
@@ -3593,6 +3614,60 @@ body.is-screensaver-open {
     max-width: 100%;
     padding: 12px;
     border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    contain: layout style;
+  }
+
+  .modal-card,
+  .qr-quick-card,
+  .ss-spotlight {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  }
+
+  .module-card,
+  .info-card,
+  .telemetry-strip,
+  .renal-chain-card,
+  .renal-chain-detail,
+  .ss-float-chip {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+
+  .module-card.is-active,
+  .renal-chain-card.is-active {
+    background: #fff7f0;
+    border-color: var(--orange);
+    box-shadow: 0 2px 8px rgba(235, 110, 31, 0.14);
+  }
+
+  .anatomy-stage,
+  .ss-holo-stage {
+    isolation: isolate;
+  }
+
+  .ss-light-cone,
+  .ss-body-depth-aura,
+  .ss-foot-shadow {
+    filter: none;
+  }
+
+  .body-orbit-ring,
+  .body-3d-img,
+  .ss-ring-outer,
+  .ss-ring-mid,
+  .ss-pedestal--outer,
+  .ss-gyro-ring--1,
+  .ss-gyro-ring--2,
+  .ss-body-3d-img,
+  .ss-float-chip,
+  .ss-scan-ring {
+    animation: none !important;
   }
 
   .rail-header {
@@ -3767,6 +3842,9 @@ body.is-screensaver-open {
     padding: 10px 12px 14px;
     font-size: 10.5px;
     gap: 6px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    box-shadow: none;
   }
 
   .footer-left,
@@ -3780,6 +3858,7 @@ body.is-screensaver-open {
   .modal-backdrop,
   .brochure-viewer-modal {
     padding: 10px;
+    background: rgba(15, 23, 42, 0.62);
   }
 
   .modal-card,
@@ -3832,6 +3911,11 @@ body.is-screensaver-open {
   .screensaver {
     padding: 16px 12px 24px;
     touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ss-backdrop {
+    transform: translateZ(0);
   }
 
   .ss-stage {
