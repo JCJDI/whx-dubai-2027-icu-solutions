@@ -1359,9 +1359,13 @@ function renderScreensaverHudChips(setIndex, animate = true) {
   });
 }
 
+const ssGesture = { active: false, x: 0, y: 0, scrollTop: 0, moved: false };
+
 function activateScreensaver() {
   if (state.screensaverActive) return;
   state.screensaverActive = true;
+  ssGesture.active = false;
+  ssGesture.moved = false;
   state.screensaverIndex = CLINICAL_MODULES.findIndex((m) => m.id === state.activeModuleId);
   if (state.screensaverIndex < 0) state.screensaverIndex = 0;
   state.screensaverHudSetIndex = 0;
@@ -1589,9 +1593,55 @@ function bindEvents() {
     }
   });
 
-  // Tap anywhere to dismiss screensaver cleanly without triggering underlying buttons
-  dom.screensaver.addEventListener("pointerdown", dismissScreensaver);
-  dom.screensaver.addEventListener("click", dismissScreensaver);
+  // Allow vertical scrolling on screensaver; dismiss only on an explicit tap/click
+  dom.screensaver.addEventListener(
+    "pointerdown",
+    (e) => {
+      ssGesture.active = true;
+      ssGesture.x = e.clientX;
+      ssGesture.y = e.clientY;
+      ssGesture.scrollTop = dom.screensaver.scrollTop;
+      ssGesture.moved = false;
+    },
+    { passive: true }
+  );
+  dom.screensaver.addEventListener(
+    "pointermove",
+    (e) => {
+      if (!ssGesture.active) return;
+      const dist = Math.hypot(e.clientX - ssGesture.x, e.clientY - ssGesture.y);
+      const scrollDelta = Math.abs(dom.screensaver.scrollTop - ssGesture.scrollTop);
+      if (dist > 10 || scrollDelta > 6) {
+        ssGesture.moved = true;
+      }
+    },
+    { passive: true }
+  );
+  dom.screensaver.addEventListener(
+    "scroll",
+    () => {
+      if (ssGesture.active) {
+        ssGesture.moved = true;
+      }
+    },
+    { passive: true }
+  );
+  dom.screensaver.addEventListener(
+    "pointercancel",
+    () => {
+      ssGesture.active = false;
+      ssGesture.moved = true;
+    },
+    { passive: true }
+  );
+  dom.screensaver.addEventListener("click", (e) => {
+    const scrollDelta = Math.abs(dom.screensaver.scrollTop - ssGesture.scrollTop);
+    const wasMoved = ssGesture.moved || (ssGesture.active && scrollDelta > 6);
+    ssGesture.active = false;
+    ssGesture.moved = false;
+    if (wasMoved) return;
+    dismissScreensaver(e);
+  });
 
   // Activity listeners to reset 60s idle timer
   ["pointerdown", "touchstart", "keydown", "wheel"].forEach((evtName) => {
