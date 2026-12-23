@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CONNECTING EVERY MOMENT OF CRITICAL CARE | Biolight ICU Solutions</title>
+  <title>Connecting Every Moment of Critical Care | Biolight ICU Solutions</title>
   <link rel="icon" type="image/png" href="./assets/blt-favicon.png?v=2" />
   <link rel="apple-touch-icon" href="./assets/blt-favicon.png?v=2" />
-  <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=46" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -32,7 +32,7 @@
           <div class="eyebrow-row">
             <span class="stand-pill">GUARDIANS OF YOUR LIFE</span>
           </div>
-          <h1 class="main-title">CONNECTING EVERY MOMENT OF CRITICAL CARE</h1>
+          <h1 class="main-title">Connecting Every Moment of Critical Care</h1>
           <p class="sub-title">Comprehensive ICU Solutions</p>
         </div>
       </div>
@@ -311,13 +311,21 @@
           <!-- Right Column: Smoothly Animated Detail Panel -->
           <aside id="detail-panel" class="detail-panel" aria-live="polite">
             <!-- Translucent 3D Organ Hero Header -->
-            <div class="detail-hero-media">
+            <div id="detail-hero-media" class="detail-hero-media">
               <img id="detail-hero-img" class="detail-hero-img" src="./assets/hero-hemodynamics.jpg" alt="" />
               <div class="detail-hero-fade" aria-hidden="true"></div>
               <div class="detail-hero-overlay">
                 <span id="detail-badge" class="detail-badge">Hemodynamics</span>
                 <span id="detail-zone" class="detail-zone">Vascular &amp; Perfusion</span>
               </div>
+              <button type="button" id="detail-video-pill" class="hero-video-pill" hidden aria-label="Open product demo">
+                <span class="hero-video-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
+                    <path d="M4 2.8L13 8L4 13.2V2.8Z" />
+                  </svg>
+                </span>
+                <span id="detail-video-label">Watch Demo</span>
+              </button>
             </div>
 
             <div class="detail-header">
@@ -348,13 +356,13 @@
               <article class="info-card">
                 <div class="info-card-head">
                   <span class="info-dot info-dot--emerald"></span>
-                  <h3>Connected Devices</h3>
+                  <h3 id="detail-devices-title">Connected Devices</h3>
                 </div>
                 <div id="detail-devices" class="device-grid"></div>
                 <button type="button" id="detail-product-card" class="product-visual-card" aria-label="Open clinical visuals gallery">
                   <img id="detail-product-img" class="product-visual-img" src="./assets/prod-p-series.png" alt="" />
                   <div class="product-visual-meta">
-                    <span class="product-visual-kicker">FEATURED SOLUTION</span>
+                    <span id="detail-product-kicker" class="product-visual-kicker">FEATURED SOLUTION</span>
                     <strong id="detail-product-label" class="product-visual-title">AnyView P Series</strong>
                     <span class="product-visual-cta">Tap to view clinical gallery →</span>
                   </div>
@@ -575,7 +583,11 @@
                   <text class="wf-title wf-title--side" x="108" y="141">BioFusion P / S / M</text>
                   <text class="wf-sub" x="108" y="163">Infusion &amp; Syringe</text>
                   <text class="wf-pill" x="108" y="186">Rate &amp; VTBI Sync</text>
-                  <circle class="wf-status-dot wf-status-dot--orange" cx="236" cy="105" r="3.6" />
+                  <g class="wf-demo-badge" data-wf-play="biofusion" role="button" aria-label="Open BioFusion demo">
+                    <circle class="wf-demo-pulse" cx="231" cy="108" r="10" />
+                    <circle class="wf-demo-core" cx="231" cy="108" r="10" />
+                    <path class="wf-demo-tri" d="M 228.5 103.8 L 235.8 108 L 228.5 112.2 Z" />
+                  </g>
                 </g>
 
                 <!-- NODE 2: UM100 Urine Output Monitor (Bottom Left) -->
@@ -615,6 +627,22 @@
                   <circle class="wf-status-dot wf-status-dot--orange" cx="566" cy="180" r="3.8" />
                 </g>
 
+                <!-- STANDALONE QUICK DEMO: BioView C100 (Upper Right Corner, No Data Link) -->
+                <g class="wf-c100-chip" data-module-play="diagnostic-gases" role="button" tabindex="0" aria-label="BioView C100 Airway Demo" filter="url(#cardShadow)">
+                  <rect class="wf-card wf-card--c100" x="720" y="16" width="228" height="84" rx="18" />
+                  <rect class="wf-sheen" x="721" y="17" width="226" height="36" rx="17" />
+                  <rect class="wf-thumb-bg" x="730" y="24" width="48" height="68" rx="10" />
+                  <image href="./assets/wf-icon-c100.png" x="734" y="27" width="40" height="62" preserveAspectRatio="xMidYMid meet" />
+                  <text class="wf-c100-kicker" x="790" y="42">AIRWAY DEMO</text>
+                  <text class="wf-c100-title" x="790" y="63">BioView C100</text>
+                  <text class="wf-c100-sub" x="790" y="81">720P HD · IP67</text>
+                  <g class="wf-demo-badge" aria-hidden="true">
+                    <circle class="wf-demo-pulse" cx="925" cy="40" r="9.5" />
+                    <circle class="wf-demo-core" cx="925" cy="40" r="9.5" />
+                    <path class="wf-demo-tri" d="M 922.6 36 L 929.5 40 L 922.6 44 Z" />
+                  </g>
+                </g>
+
                 <!-- NODE 4: BioVision Central Monitoring System (Upper Right) -->
                 <g class="wf-node" data-wf="central-station" role="button" tabindex="0" aria-label="BioVision Central Monitoring System" filter="url(#cardShadow)">
                   <rect class="wf-card" x="720" y="128" width="228" height="196" rx="20" />
@@ -624,7 +652,11 @@
                   <text class="wf-kicker" x="834" y="260" text-anchor="middle">ENTERPRISE CMS</text>
                   <text class="wf-title" x="834" y="283" text-anchor="middle">BioVision CMS</text>
                   <text class="wf-sub" x="834" y="305" text-anchor="middle">BioStation · BioViewer · Mobile</text>
-                  <circle class="wf-status-dot wf-status-dot--green" cx="930" cy="142" r="3.8" />
+                  <g class="wf-demo-badge" data-wf-play="central-station" role="button" aria-label="Open BioVision CMS demo">
+                    <circle class="wf-demo-pulse" cx="925" cy="143" r="10" />
+                    <circle class="wf-demo-core" cx="925" cy="143" r="10" />
+                    <path class="wf-demo-tri" d="M 922.5 138.8 L 929.8 143 L 922.5 147.2 Z" />
+                  </g>
                 </g>
 
                 <!-- NODE 5: Downstream Hospital IT Systems (Lower Right) -->
@@ -654,12 +686,20 @@
 
           <!-- Workflow Detail Sidebar -->
           <aside id="wf-detail-panel" class="wf-detail-panel" aria-live="polite">
-            <div class="wf-hero-media">
+            <div id="wf-hero-media" class="wf-hero-media">
               <img id="wf-hero-img" class="wf-hero-img" src="./assets/prod-p-series.png" alt="" />
               <div class="detail-hero-fade" aria-hidden="true"></div>
               <div class="detail-hero-overlay">
                 <span id="wf-detail-role" class="detail-badge">BEDSIDE CORE HUB</span>
               </div>
+              <button type="button" id="wf-video-pill" class="hero-video-pill" hidden aria-label="Open product demo">
+                <span class="hero-video-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
+                    <path d="M4 2.8L13 8L4 13.2V2.8Z" />
+                  </svg>
+                </span>
+                <span id="wf-video-label">Watch Demo</span>
+              </button>
             </div>
 
             <div class="detail-header">
@@ -719,17 +759,13 @@
       <section id="view-renal" class="view-panel" aria-label="Full-Spectrum Renal Care" hidden>
         <div class="renal-layout">
           <aside class="renal-flagship-card">
-            <div class="renal-flagship-top">
-              <span class="detail-badge">STANDALONE PRODUCT LINE</span>
-              <span class="renal-independent-tag">Independent of Bedside Monitor</span>
-            </div>
             <div class="renal-hero-stage">
               <img src="./assets/prod-d800-clean.png?v=4" alt="Biolight D800 Series Hemodialysis Machine" class="renal-hero-img" />
             </div>
             <div class="renal-flagship-body">
               <h2 class="renal-title">D800 Series Hemodialysis</h2>
               <p class="renal-models">D800 · D800H · D80</p>
-              <p class="renal-desc">Dedicated blood purification platform combining German R&amp;D heritage with Six Built-in Treatment Profiles for safe, individualized dialysis care.</p>
+              <p class="renal-desc">Separate blood purification product line combining German R&amp;D heritage with Six Built-in Treatment Profiles. Operates independently with no data connection to patient monitors, infusion pumps, or UM100 urine monitors.</p>
               <div class="renal-profiles">
                 <span class="param-chip">Na+ Profile</span>
                 <span class="param-chip">UF Profile</span>
@@ -911,7 +947,7 @@
       <div class="qr-quick-body">
         <span class="detail-badge">GUARDIANS OF YOUR LIFE</span>
         <h2 id="qr-quick-title" class="qr-quick-title">Scan for Digital Product Catalog</h2>
-        <p class="qr-quick-sub">Point your phone camera to browse Biolight ICU, Monitoring, Infusion &amp; Hemodialysis brochures</p>
+        <p class="qr-quick-sub">Point your phone camera to browse Biolight Monitoring, Infusion, Urine Monitoring &amp; Standalone Hemodialysis brochures</p>
         <div class="qr-quick-frame">
           <img src="./assets/brochure-qr.png" alt="Biolight Digital Product Catalog QR Code" class="qr-quick-img" />
         </div>
@@ -957,6 +993,103 @@
     </div>
   </div>
 
+  <!-- PRODUCT DEMO VIDEO PLAYER MODAL (LOOP + FULLSCREEN + IDLE LOCK) -->
+  <div id="video-player-modal" class="video-player-modal" role="dialog" aria-modal="true" aria-labelledby="vp-title" hidden>
+    <div id="vp-shell" class="vp-shell">
+      <div class="vp-topbar">
+        <div class="vp-title-wrap">
+          <span id="vp-badge" class="detail-badge">PRODUCT DEMO</span>
+          <h2 id="vp-title" class="vp-title">Product Demo</h2>
+        </div>
+        <div id="vp-playlist-tabs" class="vp-playlist-tabs" role="tablist" aria-label="Demo sections" hidden></div>
+        <div class="vp-actions">
+          <button type="button" id="vp-fullscreen-btn" class="vp-action-btn" aria-pressed="false" aria-label="Toggle Fullscreen">
+            <svg id="vp-fs-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+              <path d="M4 9V5.5C4 4.7 4.7 4 5.5 4H9M15 4H18.5C19.3 4 20 4.7 20 5.5V9M20 15V18.5C20 19.3 19.3 20 18.5 20H15M9 20H5.5C4.7 20 4 19.3 4 18.5V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span id="vp-fullscreen-label">Fullscreen</span>
+          </button>
+          <button type="button" id="vp-close-btn" class="vp-close-btn" aria-label="Exit and Return to App">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+              <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <span id="vp-close-label">Back to App</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="vp-stage" class="vp-stage">
+        <video id="vp-video" class="vp-video" playsinline webkit-playsinline loop preload="metadata"></video>
+
+        <!-- Placeholder slot for upcoming videos -->
+        <div id="vp-placeholder" class="vp-placeholder" hidden>
+          <div class="vp-ph-card">
+            <div class="vp-ph-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none">
+                <rect x="2.5" y="5" width="14.5" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+                <path d="M17 10L21.5 7.5V16.5L17 14V10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M8.5 9.5L12.5 12L8.5 14.5V9.5Z" fill="currentColor" />
+              </svg>
+            </div>
+            <span class="detail-badge">COMING SOON</span>
+            <h3 id="vp-ph-title" class="vp-ph-title">Part 2 Coming Soon</h3>
+            <p id="vp-ph-sub" class="vp-ph-sub"></p>
+            <button type="button" id="vp-ph-back-btn" class="vp-ph-back-btn">← Back to Part 1</button>
+          </div>
+        </div>
+
+        <!-- Multi-video Prev / Next swipe buttons -->
+        <button type="button" id="vp-prev-btn" class="vp-nav-arrow vp-nav-arrow--prev" aria-label="Previous" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <path d="M14.5 6L8.5 12L14.5 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button type="button" id="vp-next-btn" class="vp-nav-arrow vp-nav-arrow--next" aria-label="Next" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <path d="M9.5 6L15.5 12L9.5 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div id="vp-tap-indicator" class="vp-tap-indicator" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+            <path d="M8 5.5L19 12L8 18.5V5.5Z" />
+          </svg>
+        </div>
+
+        <div id="vp-controls" class="vp-controls">
+          <button type="button" id="vp-play-btn" class="vp-ctrl-btn" aria-label="Pause">
+            <svg id="vp-play-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="5" width="4" height="14" rx="1" />
+              <rect x="14" y="5" width="4" height="14" rx="1" />
+            </svg>
+          </button>
+
+          <span id="vp-time-current" class="vp-time">00:00</span>
+
+          <div class="vp-seek-wrap">
+            <input type="range" id="vp-seek" class="vp-seek" min="0" max="1000" value="0" step="1" aria-label="Progress" />
+          </div>
+
+          <span id="vp-time-duration" class="vp-time">00:00</span>
+
+          <button type="button" id="vp-mute-btn" class="vp-ctrl-btn" aria-label="Mute" aria-pressed="false">
+            <svg id="vp-mute-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+              <path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+              <path d="M15.5 8.5C16.8 9.8 16.8 14.2 15.5 15.5M18.5 6C21.2 8.7 21.2 15.3 18.5 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <button type="button" id="vp-loop-btn" class="vp-loop-pill is-on" aria-pressed="true" aria-label="Loop playback on">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
+              <path d="M17 2L21 6L17 10M3 11V9C3 7.3 4.3 6 6 6H21M7 22L3 18L7 14M21 13V15C21 16.7 19.7 18 18 18H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span id="vp-loop-label">LOOP ON</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 60-SECOND IDLE SCREENSAVER OVERLAY (FUTURISTIC 3D HOLOGRAPHIC ATTRACT SCREEN) -->
   <div id="screensaver" class="screensaver" aria-hidden="true" hidden>
     <div class="ss-backdrop">
@@ -973,7 +1106,7 @@
           <div class="ss-badge">GUARDIANS OF YOUR LIFE</div>
         </div>
 
-        <h2 class="ss-title">CONNECTING EVERY MOMENT OF CRITICAL CARE</h2>
+        <h2 class="ss-title">Connecting Every Moment <br class="ss-title-br" />of Critical Care</h2>
         <p class="ss-subtitle">Comprehensive ICU Solutions</p>
 
         <!-- Frosted-Glass Auto-Cycling Module Spotlight Card -->
@@ -981,7 +1114,6 @@
           <div class="ss-spot-head">
             <div class="ss-spot-left">
               <div class="ss-spot-meta">
-                <span class="ss-mod-index" id="ss-mod-index">01 / 07</span>
                 <svg class="ss-mini-ecg" viewBox="0 0 140 24" width="110" height="20" fill="none" aria-hidden="true">
                   <path class="ss-ecg-path" d="M0 14 H28 L34 10 L40 14 H50 L55 3 L61 21 L66 10 L72 14 H104 L110 10 L116 14 H140" stroke="#eb6e1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
@@ -1030,26 +1162,138 @@
           <div class="ss-pedestal ss-pedestal--core"></div>
           <div class="ss-foot-shadow"></div>
 
-          <!-- Back-Plane 3D Orbital Gyro Ring -->
-          <div class="ss-gyro ss-gyro--back">
-            <div class="ss-gyro-ring ss-gyro-ring--1">
-              <span class="ss-gyro-node"></span>
-            </div>
-          </div>
+          <!-- Back-Plane Seamless 360° Dynamic Flowing Orbital Arcs (4 Staggered Rings Behind Body) -->
+          <svg id="ss-orbit-back" class="ss-orbit-svg ss-orbit-svg--back" viewBox="0 0 580 680" fill="none" aria-hidden="true">
+            <defs>
+              <filter id="ssSoftGlowBack" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="3.2" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <!-- Ring 3 (NEW): Upper Chest/Shoulders — airy translucent ice-blue light halo -->
+            <g transform="rotate(10 290 218)">
+              <path d="M 66 218 A 224 46 0 0 1 514 218" stroke="rgba(125,180,248,0.22)" stroke-width="1.3" stroke-linecap="round" />
+              <path d="M 66 218 A 224 46 0 0 1 514 218" stroke="rgba(147,197,253,0.48)" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="120 820" filter="url(#ssSoftGlowBack)">
+                <animate attributeName="stroke-dashoffset" from="120" to="-620" dur="6.5s" begin="-1s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;0.58;0.58;0" keyTimes="0;0.1;0.9;1" dur="6.5s" begin="-1s" repeatCount="indefinite" />
+              </path>
+              <path d="M 66 218 A 224 46 0 0 1 514 218" stroke="rgba(224,242,254,0.82)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="105 835">
+                <animate attributeName="stroke-dashoffset" from="105" to="-620" dur="6.5s" begin="-1s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;0.65;0.65;0" keyTimes="0;0.1;0.9;1" dur="6.5s" begin="-1s" repeatCount="indefinite" />
+              </path>
+            </g>
+            <!-- Ring 1: Mid/Waist (Orange primary flowing rail + comet streak) -->
+            <g transform="rotate(-17 290 362)">
+              <path d="M 38 362 A 252 64 0 0 1 542 362" stroke="rgba(235,110,31,0.28)" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M 38 362 A 252 64 0 0 1 542 362" stroke="rgba(249,115,22,0.58)" stroke-width="3" stroke-linecap="round" stroke-dasharray="140 900">
+                <animate attributeName="stroke-dashoffset" from="140" to="-680" dur="5.2s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;0.7;0.7;0" keyTimes="0;0.1;0.9;1" dur="5.2s" repeatCount="indefinite" />
+              </path>
+              <circle r="4.2" fill="#eb6e1f">
+                <animateMotion dur="5.2s" repeatCount="indefinite" path="M 38 362 A 252 64 0 0 1 542 362" />
+                <animate attributeName="opacity" dur="5.2s" repeatCount="indefinite" values="0;0.65;0.65;0" keyTimes="0;0.08;0.92;1" />
+              </circle>
+            </g>
+            <!-- Ring 2: Mid-Low/Hips (Blue streaming dashed rail + comet streak) -->
+            <g transform="rotate(15 290 388)">
+              <path d="M 52 388 A 238 58 0 0 1 528 388" stroke="rgba(21,101,192,0.26)" stroke-width="1.4" stroke-dasharray="8 9" stroke-linecap="round">
+                <animate attributeName="stroke-dashoffset" from="0" to="34" dur="2.2s" repeatCount="indefinite" />
+              </path>
+              <path d="M 528 388 A 238 58 0 0 0 52 388" stroke="rgba(37,99,235,0.52)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="120 840">
+                <animate attributeName="stroke-dashoffset" from="120" to="-640" dur="6.8s" begin="-2.4s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;0.6;0.6;0" keyTimes="0;0.1;0.9;1" dur="6.8s" begin="-2.4s" repeatCount="indefinite" />
+              </path>
+              <circle r="3.8" fill="#1565c0">
+                <animateMotion dur="6.8s" begin="-2.4s" repeatCount="indefinite" path="M 528 388 A 238 58 0 0 0 52 388" />
+                <animate attributeName="opacity" dur="6.8s" begin="-2.4s" repeatCount="indefinite" values="0;0.55;0.55;0" keyTimes="0;0.08;0.92;1" />
+              </circle>
+            </g>
+            <!-- Ring 4 (NEW): Lower Legs/Calves — airy translucent warm peach-gold light halo -->
+            <g transform="rotate(-11 290 518)">
+              <path d="M 82 518 A 208 44 0 0 1 498 518" stroke="rgba(253,186,116,0.26)" stroke-width="1.3" stroke-linecap="round" />
+              <path d="M 498 518 A 208 44 0 0 0 82 518" stroke="rgba(253,186,116,0.48)" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="105 760" filter="url(#ssSoftGlowBack)">
+                <animate attributeName="stroke-dashoffset" from="105" to="-560" dur="5.8s" begin="-3.2s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;0.56;0.56;0" keyTimes="0;0.1;0.9;1" dur="5.8s" begin="-3.2s" repeatCount="indefinite" />
+              </path>
+              <path d="M 498 518 A 208 44 0 0 0 82 518" stroke="rgba(255,247,237,0.85)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="90 775">
+                <animate attributeName="stroke-dashoffset" from="90" to="-560" dur="5.8s" begin="-3.2s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;0.64;0.64;0" keyTimes="0;0.1;0.9;1" dur="5.8s" begin="-3.2s" repeatCount="indefinite" />
+              </path>
+            </g>
+          </svg>
 
-          <!-- Photorealistic 3D Crystal-Glass Human Body + 3D Scan Halo + Active Organ Beacon -->
+          <!-- Photorealistic 3D Crystal-Glass Human Body (True Transparent Cutout) -->
           <div class="ss-body-3d-wrap">
-            <img src="./assets/body-3d-glass.png" alt="" class="ss-body-3d-img" />
+            <img src="./assets/body-3d-glass-clean.png?v=4" alt="" class="ss-body-3d-img" />
             <div id="ss-organ-beacon" class="ss-organ-beacon"></div>
             <div class="ss-scan-ring"></div>
           </div>
 
-          <!-- Front-Plane Counter-Tilted 3D Orbital Gyro Ring -->
-          <div class="ss-gyro ss-gyro--front">
-            <div class="ss-gyro-ring ss-gyro-ring--2">
-              <span class="ss-gyro-node ss-gyro-node--blue"></span>
-            </div>
-          </div>
+          <!-- Front-Plane Seamless 360° Dynamic Flowing Orbital Arcs (4 Matching Rings In Front of Body) -->
+          <svg id="ss-orbit-front" class="ss-orbit-svg ss-orbit-svg--front" viewBox="0 0 580 680" fill="none" aria-hidden="true">
+            <defs>
+              <filter id="ssSoftGlowFront" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="3.4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <!-- Ring 3 (NEW): Upper Chest/Shoulders — airy translucent ice-blue light halo -->
+            <g transform="rotate(10 290 218)">
+              <path d="M 514 218 A 224 46 0 0 1 66 218" stroke="rgba(147,197,253,0.42)" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M 514 218 A 224 46 0 0 1 66 218" stroke="rgba(96,165,250,0.68)" stroke-width="5.2" stroke-linecap="round" stroke-dasharray="120 820" filter="url(#ssSoftGlowFront)">
+                <animate attributeName="stroke-dashoffset" from="120" to="-620" dur="6.5s" begin="-4.25s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;0.82;0.82;0" keyTimes="0;0.08;0.92;1" dur="6.5s" begin="-4.25s" repeatCount="indefinite" />
+              </path>
+              <path d="M 514 218 A 224 46 0 0 1 66 218" stroke="rgba(240,249,255,0.96)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="105 835">
+                <animate attributeName="stroke-dashoffset" from="105" to="-620" dur="6.5s" begin="-4.25s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;0.92;0.92;0" keyTimes="0;0.08;0.92;1" dur="6.5s" begin="-4.25s" repeatCount="indefinite" />
+              </path>
+            </g>
+            <!-- Ring 1: Mid/Waist (Orange primary flowing rail + comet streak) -->
+            <g transform="rotate(-17 290 362)">
+              <path d="M 542 362 A 252 64 0 0 1 38 362" stroke="rgba(235,110,31,0.72)" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M 542 362 A 252 64 0 0 1 38 362" stroke="rgba(255,133,51,0.98)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="140 900">
+                <animate attributeName="stroke-dashoffset" from="140" to="-680" dur="5.2s" begin="-2.6s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="5.2s" begin="-2.6s" repeatCount="indefinite" />
+              </path>
+              <circle r="5.0" fill="#eb6e1f">
+                <animateMotion dur="5.2s" begin="-2.6s" repeatCount="indefinite" path="M 542 362 A 252 64 0 0 1 38 362" />
+                <animate attributeName="opacity" dur="5.2s" begin="-2.6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.08;0.92;1" />
+              </circle>
+            </g>
+            <!-- Ring 2: Mid-Low/Hips (Blue streaming dashed rail + comet streak) -->
+            <g transform="rotate(15 290 388)">
+              <path d="M 528 388 A 238 58 0 0 1 52 388" stroke="rgba(21,101,192,0.58)" stroke-width="1.55" stroke-dasharray="8 9" stroke-linecap="round">
+                <animate attributeName="stroke-dashoffset" from="0" to="-34" dur="2.2s" repeatCount="indefinite" />
+              </path>
+              <path d="M 52 388 A 238 58 0 0 0 528 388" stroke="rgba(37,99,235,0.95)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="120 840">
+                <animate attributeName="stroke-dashoffset" from="120" to="-640" dur="6.8s" begin="-5.8s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="6.8s" begin="-5.8s" repeatCount="indefinite" />
+              </path>
+              <circle r="4.4" fill="#1565c0">
+                <animateMotion dur="6.8s" begin="-5.8s" repeatCount="indefinite" path="M 52 388 A 238 58 0 0 0 528 388" />
+                <animate attributeName="opacity" dur="6.8s" begin="-5.8s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.08;0.92;1" />
+              </circle>
+            </g>
+            <!-- Ring 4 (NEW): Lower Legs/Calves — airy translucent warm peach-gold light halo -->
+            <g transform="rotate(-11 290 518)">
+              <path d="M 498 518 A 208 44 0 0 1 82 518" stroke="rgba(253,186,116,0.46)" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M 82 518 A 208 44 0 0 0 498 518" stroke="rgba(251,146,60,0.62)" stroke-width="5.2" stroke-linecap="round" stroke-dasharray="105 760" filter="url(#ssSoftGlowFront)">
+                <animate attributeName="stroke-dashoffset" from="105" to="-560" dur="5.8s" begin="-0.3s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;0.82;0.82;0" keyTimes="0;0.08;0.92;1" dur="5.8s" begin="-0.3s" repeatCount="indefinite" />
+              </path>
+              <path d="M 82 518 A 208 44 0 0 0 498 518" stroke="rgba(255,251,235,0.96)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="90 775">
+                <animate attributeName="stroke-dashoffset" from="90" to="-560" dur="5.8s" begin="-0.3s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;0.92;0.92;0" keyTimes="0;0.08;0.92;1" dur="5.8s" begin="-0.3s" repeatCount="indefinite" />
+              </path>
+            </g>
+          </svg>
 
           <!-- 4 Levitating Frosted-Glass HUD Telemetry Chips (Auto-Rotating Highlights) -->
           <div class="ss-float-chip ss-float-chip--1" data-chip-slot="0">
@@ -1088,6 +1332,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=18"></script>
+  <script src="app.js?v=37"></script>
 </body>
 </html>

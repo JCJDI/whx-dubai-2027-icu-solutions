@@ -18,25 +18,32 @@ const EXHIBITION_CONFIG = {
  * Curated Highlight Sets cycled across the 4 floating HUD chips on the Home Attract Screen
  */
 const SCREENSAVER_HUD_SETS = [
+  // Group 0 — exact 1-to-1 anatomical side & height matching the Body System View map
   [
-    { title: "CNS ACTIVITY", sub: "BIS™ · 4-Ch EEG · rSO2", color: "orange" },
-    { title: "ANYVIEW P SERIES", sub: "P22 / P18 / P15 / P12 / P1", color: "blue" },
-    { title: "BIOFLUID™ SOLUTION", sub: "BioFusion P/S/M · UM100", color: "green" },
-    { title: "HEMODYNAMICS", sub: "10-Ch IBP · Medis ICG · C.O.", color: "orange" }
+    { moduleId: "cns-activity", title: "CNS ACTIVITY", sub: "BIS™ · 4-Ch EEG · rSO2", color: "orange", side: "right", topPx: 66 },
+    { moduleId: "diagnostic-gases", title: "DIAGNOSTIC GASES", sub: "EtCO2 · O2 · AG (MAC)", color: "blue", side: "left", topPx: 122 },
+    { moduleId: "cardiac-respiratory", title: "CARDIAC & RM", sub: "12-Lead ECG · 27 ARR · RM", color: "orange", side: "left", topPx: 204 },
+    { moduleId: "hemodynamics", title: "HEMODYNAMICS", sub: "10-Ch IBP · Medis ICG · C.O.", color: "green", side: "right", topPx: 232 }
   ],
+  // Group 1 — exact 1-to-1 anatomical side & height matching the Body System View map (+ standalone renal portfolio)
   [
-    { title: "DIAGNOSTIC GASES", sub: "EtCO2 · AG MAC · BioView C100", color: "blue" },
-    { title: "CARDIAC & RM", sub: "12-Lead ECG · 27 ARR · Artema", color: "orange" },
-    { title: "BIOVISION CMS", sub: "LAN / Wi-Fi · 64 Beds · HL7 Export", color: "green" },
-    { title: "NMT & OXIMETRY", sub: "AMG/EMG · Masimo SpO2 · RRP", color: "blue" }
-  ],
-  [
-    { title: "BIOFUSION P / S / M", sub: "TCI · PCA · BioLink Sync", color: "orange" },
-    { title: "UM100 URINE MONITOR", sub: "Automated UOI · Net Gain", color: "green" },
-    { title: "D800 HEMODIALYSIS", sub: "6 Built-In Safety Profiles", color: "orange" },
-    { title: "RENAL FULL-CHAIN", sub: "PES Dialyzer · DF210 · RO", color: "blue" }
+    { moduleId: "renal-care", title: "RENAL CARE", sub: "Standalone Line · D800 Series", color: "orange", side: "right", topPx: 258 },
+    { moduleId: "biofluid", title: "BIOFLUID™ BALANCE", sub: "BioFusion P/S/M · UM100", color: "green", side: "right", topPx: 342 },
+    { moduleId: "nmt-oximetry", title: "NMT & OXIMETRY", sub: "AMG/EMG · Masimo SpO2 · RRP", color: "blue", side: "left", topPx: 336 },
+    { moduleId: null, title: "RENAL FULL-CHAIN", sub: "Separate Line · PES · DF210 · RO", color: "blue", side: "left", topPx: 468 }
   ]
 ];
+
+// Measured exact organ center coordinates (%) on body-3d-glass-clean.png (864×1152)
+const ORGAN_BEACON_POS = {
+  "cns-activity": { x: 50.0, y: 10.3 },
+  "diagnostic-gases": { x: 50.0, y: 20.3 },
+  "cardiac-respiratory": { x: 50.8, y: 29.4 },
+  hemodynamics: { x: 64.5, y: 32.8 },
+  "renal-care": { x: 50.0, y: 40.0 },
+  biofluid: { x: 50.0, y: 50.1 },
+  "nmt-oximetry": { x: 30.8, y: 47.4 }
+};
 
 /**
  * 7 Clinical Modules (Pure English, aligned with Biolight clinical terminology)
@@ -107,6 +114,13 @@ const CLINICAL_MODULES = [
     productVisual: {
       src: "./assets/prod-icu-banner.jpg",
       label: "AnyView P Series & BioView C100 Airway Ecosystem"
+    },
+    demoVideo: {
+      src: "./assets/videos/bioview-c100-demo.mp4",
+      badge: "BIOVIEW C100 DEMO",
+      title: "BioView C100 Series Video Laryngoscope",
+      label: "C100 Demo",
+      aspectRatio: 16 / 9
     },
     tagline:
       "Comprehensive airway gas analysis and 720P HD airway visualization supporting ventilation safety and precise anesthetic titration.",
@@ -356,7 +370,7 @@ const CLINICAL_MODULES = [
       contain: true
     },
     tagline:
-      "Dedicated standalone hemodialysis and blood purification line maintaining fluid, electrolyte, and acid-base homeostasis independently of bedside monitoring.",
+      "Separate, standalone hemodialysis and blood purification product line — operates independently with no data connection to bedside monitors, infusion pumps, or UM100.",
     keyParameters: [
       "Six Built-in Profiles (Na+, UF, Flow, Temperature, Bicarbonate, Heparin)",
       "UF Goal & UF Rate",
@@ -366,8 +380,10 @@ const CLINICAL_MODULES = [
     clinicalValue: [
       "Supports core renal functions: metabolic waste excretion, blood pressure and fluid regulation, and acid-base/electrolyte homeostasis.",
       "Six Built-in Treatment Profiles (Na+, UF, Flow, Temperature, Bicarbonate, Heparin) enhance therapy safety, precision, and clinical efficiency.",
-      "Operates as Biolight's standalone Renal Care full-chain portfolio spanning hemodialysis machines, PES dialyzers, DF210 filters, and RO water systems."
+      "A separate Biolight product line from bedside monitoring, infusion pumps, and UM100 (no data interconnection), spanning hemodialysis machines, PES dialyzers, DF210 filters, and RO water systems."
     ],
+    devicesHeading: "Standalone Product Line",
+    productKicker: "SEPARATE PRODUCT LINE",
     connectedDevices: [
       "Biolight D800 Series Hemodialysis Machine (D800 / D800H / D80)",
       "PES Dialyzers & DF210 Dialysis Fluid Filters",
@@ -379,7 +395,7 @@ const CLINICAL_MODULES = [
       pdfPath: "./assets/D800_Serie_Brochure2025-12-22.pdf",
       qrImagePath: "./assets/brochure-qr.png",
       summary:
-        "Complete D800 Series Hemodialysis brochure detailing Six Built-in Profiles (Na+, UF, Flow, Temperature, Bicarbonate, Heparin) and renal therapy safety."
+        "Separate standalone D800 Series Hemodialysis product line brochure (independent of monitoring, infusion, and UM100; no data connectivity) detailing Six Built-in Profiles and renal therapy safety."
     },
     gallery: [
       { src: "./assets/renal-d800.png", caption: "D800 Series Hemodialysis Machine & Six Built-In Profiles" }
@@ -427,6 +443,13 @@ const WORKFLOW_NODES = {
     heroImage: "./assets/wf-icon-biofusion.png?v=4",
     heroFit: "contain",
     heroPosition: "right center",
+    demoVideo: {
+      src: "./assets/videos/biofusion-pump-demo.mp4",
+      badge: "INFUSION PUMP DEMO",
+      title: "BioFusion S Series Infusion & Syringe Pump",
+      label: "Pump Demo",
+      aspectRatio: 16 / 9
+    },
     tagline:
       "BioFusion P, S & M Series syringe and volumetric infusion pumps (P300 / P300 Neo / P300 Ex / P300 Pro, P500, S300, S500, M Series) streaming intake into AnyView P Series via BioLink.",
     streams: [
@@ -529,6 +552,25 @@ const WORKFLOW_NODES = {
     heroImage: "./assets/prod-biovision.png?v=4",
     heroFit: "contain",
     heroPosition: "right center",
+    demoVideos: [
+      {
+        src: "./assets/videos/biovision-cms-demo.mp4",
+        badge: "CMS · PART 1",
+        tabLabel: "Part 1",
+        title: "BioVision Central Monitoring System",
+        label: "CMS Demo",
+        aspectRatio: 16 / 10
+      },
+      {
+        src: "", // Ready for Part 2: e.g. "./assets/videos/biovision-cms-part2.mp4"
+        badge: "CMS · PART 2",
+        tabLabel: "Part 2",
+        title: "BioVision CMS — Part 2",
+        placeholderTitle: "BioVision CMS — Part 2",
+        placeholderSub: "Coming soon. Tap Part 1 or swipe to return.",
+        aspectRatio: 16 / 10
+      }
+    ],
     tagline:
       "Centralized surveillance (BioStation, BioViewer, BioMobile Viewer) receiving bedside monitor data over LAN / Wi-Fi via BLT Private Protocol for up to 64 beds, with Standard HL7 export to HIS, EMR, PICIS, and PDMS.",
     streams: [
@@ -562,8 +604,8 @@ const RENAL_CHAIN_PRODUCTS = [
     name: "Hemodialysis Machine",
     image: "./assets/renal-chain-hd.png?v=4",
     summary:
-      "Flagship D800 Series (D800 / D800H / D80) hemodialysis platforms engineered with German R&D standards and Six Built-in Safety Profiles.",
-    highlights: ["Six Built-in Profiles", "Online Kt/V", "Standalone Renal Unit"]
+      "Flagship D800 Series (D800 / D800H / D80) standalone hemodialysis line engineered with German R&D standards and Six Built-in Safety Profiles. Separate from patient monitors, infusion pumps, and UM100 (no data interconnection).",
+    highlights: ["Six Built-in Profiles", "Online Kt/V", "Standalone Line · No Data Link"]
   },
   {
     id: "pd-machine",
@@ -651,6 +693,13 @@ const state = {
   modalOpen: false,
   modalTab: "visuals",
   galleryIndex: 0,
+  videoOpen: false,
+  videoFullscreen: false,
+  videoLoop: true,
+  videoPlaylist: [],
+  videoIndex: 0,
+  videoAspectRatio: 16 / 9,
+  videoOpenedAt: 0,
   screensaverActive: false,
   screensaverIndex: 0,
   screensaverHudSetIndex: 0
@@ -684,22 +733,59 @@ const dom = {
   organLayers: Array.from(document.querySelectorAll(".organ-layer")),
 
   detailPanel: document.getElementById("detail-panel"),
+  detailHeroMedia: document.getElementById("detail-hero-media"),
   detailHeroImg: document.getElementById("detail-hero-img"),
+  detailVideoPill: document.getElementById("detail-video-pill"),
+  detailVideoLabel: document.getElementById("detail-video-label"),
   detailBadge: document.getElementById("detail-badge"),
   detailZone: document.getElementById("detail-zone"),
   detailTitle: document.getElementById("detail-title"),
   detailTagline: document.getElementById("detail-tagline"),
   detailParameters: document.getElementById("detail-parameters"),
   detailClinicalValue: document.getElementById("detail-clinical-value"),
+  detailDevicesTitle: document.getElementById("detail-devices-title"),
   detailDevices: document.getElementById("detail-devices"),
   detailProductCard: document.getElementById("detail-product-card"),
+  detailProductKicker: document.getElementById("detail-product-kicker"),
   detailProductImg: document.getElementById("detail-product-img"),
   detailProductLabel: document.getElementById("detail-product-label"),
   btnBrochure: document.getElementById("btn-brochure"),
 
+  videoModal: document.getElementById("video-player-modal"),
+  vpShell: document.getElementById("vp-shell"),
+  vpTopbar: document.querySelector("#vp-shell .vp-topbar"),
+  vpBadge: document.getElementById("vp-badge"),
+  vpTitle: document.getElementById("vp-title"),
+  vpPlaylistTabs: document.getElementById("vp-playlist-tabs"),
+  vpStage: document.getElementById("vp-stage"),
+  vpControls: document.getElementById("vp-controls"),
+  vpVideo: document.getElementById("vp-video"),
+  vpPlaceholder: document.getElementById("vp-placeholder"),
+  vpPhTitle: document.getElementById("vp-ph-title"),
+  vpPhSub: document.getElementById("vp-ph-sub"),
+  vpPhBackBtn: document.getElementById("vp-ph-back-btn"),
+  vpPrevBtn: document.getElementById("vp-prev-btn"),
+  vpNextBtn: document.getElementById("vp-next-btn"),
+  vpPlayBtn: document.getElementById("vp-play-btn"),
+  vpPlayIcon: document.getElementById("vp-play-icon"),
+  vpTimeCurrent: document.getElementById("vp-time-current"),
+  vpTimeDuration: document.getElementById("vp-time-duration"),
+  vpSeek: document.getElementById("vp-seek"),
+  vpMuteBtn: document.getElementById("vp-mute-btn"),
+  vpMuteIcon: document.getElementById("vp-mute-icon"),
+  vpLoopBtn: document.getElementById("vp-loop-btn"),
+  vpLoopLabel: document.getElementById("vp-loop-label"),
+  vpFullscreenBtn: document.getElementById("vp-fullscreen-btn"),
+  vpFullscreenLabel: document.getElementById("vp-fullscreen-label"),
+  vpFsIcon: document.getElementById("vp-fs-icon"),
+  vpCloseBtn: document.getElementById("vp-close-btn"),
+
   wfNodes: Array.from(document.querySelectorAll(".wf-node")),
   wfDetailPanel: document.getElementById("wf-detail-panel"),
+  wfHeroMedia: document.getElementById("wf-hero-media"),
   wfHeroImg: document.getElementById("wf-hero-img"),
+  wfVideoPill: document.getElementById("wf-video-pill"),
+  wfVideoLabel: document.getElementById("wf-video-label"),
   wfDetailRole: document.getElementById("wf-detail-role"),
   wfDetailTitle: document.getElementById("wf-detail-title"),
   wfDetailTagline: document.getElementById("wf-detail-tagline"),
@@ -853,6 +939,10 @@ function updateDetailPanelContent(mod) {
     dom.detailClinicalValue.appendChild(li);
   });
 
+  if (dom.detailDevicesTitle) {
+    dom.detailDevicesTitle.textContent = mod.devicesHeading || "Connected Devices";
+  }
+
   dom.detailDevices.innerHTML = "";
   mod.connectedDevices.forEach((dev) => {
     const pill = document.createElement("div");
@@ -860,6 +950,10 @@ function updateDetailPanelContent(mod) {
     pill.textContent = dev;
     dom.detailDevices.appendChild(pill);
   });
+
+  if (dom.detailProductKicker) {
+    dom.detailProductKicker.textContent = mod.productKicker || "FEATURED SOLUTION";
+  }
 
   if (dom.detailProductImg && mod.productVisual) {
     dom.detailProductImg.src = mod.productVisual.src;
@@ -870,6 +964,18 @@ function updateDetailPanelContent(mod) {
 
   if (dom.btnJumpRenalLine) {
     dom.btnJumpRenalLine.hidden = mod.id !== "renal-care";
+  }
+
+  const modVideos = getDemoVideos(mod);
+  const hasVideo = modVideos.length > 0;
+  if (dom.detailHeroMedia) {
+    dom.detailHeroMedia.classList.toggle("hero-has-video", hasVideo);
+  }
+  if (dom.detailVideoPill) {
+    dom.detailVideoPill.hidden = !hasVideo;
+    if (hasVideo && dom.detailVideoLabel) {
+      dom.detailVideoLabel.textContent = modVideos[0].label || "Watch Demo";
+    }
   }
 }
 
@@ -915,6 +1021,28 @@ function selectModule(moduleId, skipAnimation = false) {
  * VIEW SWITCHING & WORKFLOW LOGIC
  * ============================================================================ */
 
+function syncBackgroundSvgAnimations() {
+  const wfSvg = document.getElementById("workflow-svg");
+  if (wfSvg && typeof wfSvg.pauseAnimations === "function") {
+    const runWf =
+      state.activeView === "workflow" && !state.videoOpen && !state.screensaverActive;
+    try {
+      if (runWf) wfSvg.unpauseAnimations();
+      else wfSvg.pauseAnimations();
+    } catch (_) {}
+  }
+
+  ["ss-orbit-back", "ss-orbit-front"].forEach((id) => {
+    const svg = document.getElementById(id);
+    if (!svg || typeof svg.pauseAnimations !== "function") return;
+    const runSs = state.screensaverActive && !state.videoOpen;
+    try {
+      if (runSs) svg.unpauseAnimations();
+      else svg.pauseAnimations();
+    } catch (_) {}
+  });
+}
+
 function switchView(viewName) {
   if (viewName !== "body" && viewName !== "workflow" && viewName !== "renal") return;
   state.activeView = viewName;
@@ -941,6 +1069,7 @@ function switchView(viewName) {
       }
     }
   });
+  syncBackgroundSvgAnimations();
 }
 
 function selectWorkflowNode(nodeId, skipAnimation = false) {
@@ -970,6 +1099,17 @@ function selectWorkflowNode(nodeId, skipAnimation = false) {
       dom.wfHeroImg.alt = nodeData.title;
       dom.wfHeroImg.classList.toggle("is-contain", nodeData.heroFit === "contain");
       dom.wfHeroImg.style.objectPosition = nodeData.heroPosition || "center";
+    }
+    const wfVideos = getDemoVideos(nodeData);
+    const hasWfVideo = wfVideos.length > 0;
+    if (dom.wfHeroMedia) {
+      dom.wfHeroMedia.classList.toggle("hero-has-video", hasWfVideo);
+    }
+    if (dom.wfVideoPill) {
+      dom.wfVideoPill.hidden = !hasWfVideo;
+      if (hasWfVideo && dom.wfVideoLabel) {
+        dom.wfVideoLabel.textContent = wfVideos[0].label || "Watch Demo";
+      }
     }
     dom.wfDetailRole.textContent = nodeData.role;
     dom.wfDetailTitle.textContent = nodeData.title;
@@ -1292,13 +1432,95 @@ function closeContactWallModal() {
  * 60-SECOND IDLE SCREENSAVER
  * ============================================================================ */
 
+function getHudSetIndexForModule(modId) {
+  const found = SCREENSAVER_HUD_SETS.findIndex((set) =>
+    set.some((item) => item.moduleId === modId)
+  );
+  return found >= 0 ? found : 0;
+}
+
+function renderScreensaverHudChips(setIndex, activeModuleId = null, animate = true) {
+  if (!dom.ssFloatChips || dom.ssFloatChips.length === 0) return;
+  const chips = SCREENSAVER_HUD_SETS[setIndex % SCREENSAVER_HUD_SETS.length];
+  if (!chips) return;
+
+  dom.ssFloatChips.forEach((chipEl, idx) => {
+    const item = chips[idx];
+    if (!item) return;
+
+    const applyState = () => {
+      const isMatch = Boolean(activeModuleId && item.moduleId === activeModuleId);
+      chipEl.classList.toggle("is-active", isMatch);
+      chipEl.classList.toggle("is-dimmed", Boolean(activeModuleId) && !isMatch);
+    };
+
+    const applyChip = () => {
+      const strong = chipEl.querySelector(".chip-title");
+      const sub = chipEl.querySelector(".chip-sub");
+      const dot = chipEl.querySelector(".chip-dot");
+      if (strong) strong.textContent = item.title;
+      if (sub) sub.textContent = item.sub;
+      if (dot) {
+        dot.classList.remove("chip-dot--blue", "chip-dot--green");
+        if (item.color === "blue") dot.classList.add("chip-dot--blue");
+        if (item.color === "green") dot.classList.add("chip-dot--green");
+      }
+      // Position chip at the exact vertical anatomical height of its corresponding organ
+      if (typeof item.topPx === "number" && window.innerWidth > 1024) {
+        chipEl.style.top = `${item.topPx}px`;
+        chipEl.style.bottom = "auto";
+        if (item.side === "left") {
+          chipEl.style.left = "-34px";
+          chipEl.style.right = "auto";
+        } else if (item.side === "right") {
+          chipEl.style.right = "-34px";
+          chipEl.style.left = "auto";
+        }
+      } else {
+        chipEl.style.top = "";
+        chipEl.style.bottom = "";
+        chipEl.style.left = "";
+        chipEl.style.right = "";
+      }
+      chipEl.classList.remove("is-swapping");
+      applyState();
+    };
+
+    if (!animate) {
+      applyChip();
+      return;
+    }
+
+    setTimeout(() => {
+      chipEl.classList.add("is-swapping");
+      setTimeout(applyChip, 220);
+    }, idx * 55);
+  });
+}
+
+function syncActiveHudChipHighlight(activeModuleId) {
+  if (!dom.ssFloatChips || dom.ssFloatChips.length === 0) return;
+  const chips = SCREENSAVER_HUD_SETS[state.screensaverHudSetIndex % SCREENSAVER_HUD_SETS.length];
+  if (!chips) return;
+  dom.ssFloatChips.forEach((chipEl, idx) => {
+    const item = chips[idx];
+    const isMatch = Boolean(item && activeModuleId && item.moduleId === activeModuleId);
+    chipEl.classList.toggle("is-active", isMatch);
+    chipEl.classList.toggle("is-dimmed", Boolean(activeModuleId) && !isMatch);
+  });
+}
+
 function renderScreensaverSpotlight() {
   const mod = CLINICAL_MODULES[state.screensaverIndex % CLINICAL_MODULES.length];
-  dom.ssModIndex.textContent = `${mod.number} / 0${CLINICAL_MODULES.length}`;
+  if (dom.ssModIndex) dom.ssModIndex.textContent = `${mod.number} / 0${CLINICAL_MODULES.length}`;
   dom.ssModTitle.textContent = mod.title;
   dom.ssModTagline.textContent = mod.tagline;
 
-  if (dom.ssOrganBeacon && mod.hotspotCoords) {
+  const beaconPos = ORGAN_BEACON_POS[mod.id];
+  if (dom.ssOrganBeacon && beaconPos) {
+    dom.ssOrganBeacon.style.left = `${beaconPos.x}%`;
+    dom.ssOrganBeacon.style.top = `${beaconPos.y}%`;
+  } else if (dom.ssOrganBeacon && mod.hotspotCoords) {
     dom.ssOrganBeacon.style.left = `${((mod.hotspotCoords.x / 540) * 100).toFixed(1)}%`;
     dom.ssOrganBeacon.style.top = `${((mod.hotspotCoords.y / 720) * 100).toFixed(1)}%`;
   }
@@ -1315,6 +1537,12 @@ function renderScreensaverSpotlight() {
     dom.ssProgressBar.classList.add("is-running");
   }
 
+  if (dom.ssSpotlight) {
+    dom.ssSpotlight.classList.remove("is-elevated");
+    void dom.ssSpotlight.offsetWidth;
+    dom.ssSpotlight.classList.add("is-elevated");
+  }
+
   dom.ssModParams.innerHTML = "";
   mod.keyParameters.slice(0, 5).forEach((param) => {
     const chip = document.createElement("span");
@@ -1322,41 +1550,15 @@ function renderScreensaverSpotlight() {
     chip.textContent = param;
     dom.ssModParams.appendChild(chip);
   });
-}
 
-function renderScreensaverHudChips(setIndex, animate = true) {
-  if (!dom.ssFloatChips || dom.ssFloatChips.length === 0) return;
-  const chips = SCREENSAVER_HUD_SETS[setIndex % SCREENSAVER_HUD_SETS.length];
-  if (!chips) return;
-
-  dom.ssFloatChips.forEach((chipEl, idx) => {
-    const item = chips[idx];
-    if (!item) return;
-
-    const applyChip = () => {
-      const strong = chipEl.querySelector(".chip-title");
-      const sub = chipEl.querySelector(".chip-sub");
-      const dot = chipEl.querySelector(".chip-dot");
-      if (strong) strong.textContent = item.title;
-      if (sub) sub.textContent = item.sub;
-      if (dot) {
-        dot.classList.remove("chip-dot--blue", "chip-dot--green");
-        if (item.color === "blue") dot.classList.add("chip-dot--blue");
-        if (item.color === "green") dot.classList.add("chip-dot--green");
-      }
-      chipEl.classList.remove("is-swapping");
-    };
-
-    if (!animate) {
-      applyChip();
-      return;
-    }
-
-    setTimeout(() => {
-      chipEl.classList.add("is-swapping");
-      setTimeout(applyChip, 260);
-    }, idx * 70);
-  });
+  // Always keep the right-hand 3D body chips synchronized with the left spotlight card
+  const targetSetIdx = getHudSetIndexForModule(mod.id);
+  if (targetSetIdx !== state.screensaverHudSetIndex) {
+    state.screensaverHudSetIndex = targetSetIdx;
+    renderScreensaverHudChips(targetSetIdx, mod.id, true);
+  } else {
+    syncActiveHudChipHighlight(mod.id);
+  }
 }
 
 const ssGesture = { active: false, x: 0, y: 0, scrollTop: 0, moved: false };
@@ -1368,15 +1570,17 @@ function activateScreensaver() {
   ssGesture.moved = false;
   state.screensaverIndex = CLINICAL_MODULES.findIndex((m) => m.id === state.activeModuleId);
   if (state.screensaverIndex < 0) state.screensaverIndex = 0;
-  state.screensaverHudSetIndex = 0;
 
+  const initialMod = CLINICAL_MODULES[state.screensaverIndex];
+  state.screensaverHudSetIndex = getHudSetIndexForModule(initialMod.id);
+  renderScreensaverHudChips(state.screensaverHudSetIndex, initialMod.id, false);
   renderScreensaverSpotlight();
-  renderScreensaverHudChips(state.screensaverHudSetIndex, false);
   dom.screensaver.scrollTop = 0;
   document.documentElement.classList.add("is-screensaver-open");
   document.body.classList.add("is-screensaver-open");
   dom.screensaver.hidden = false;
   dom.screensaver.setAttribute("aria-hidden", "false");
+  syncBackgroundSvgAnimations();
   requestAnimationFrame(() => {
     dom.screensaver.classList.add("is-visible");
   });
@@ -1384,15 +1588,13 @@ function activateScreensaver() {
   clearInterval(screensaverIntervalId);
   screensaverIntervalId = setInterval(() => {
     dom.ssSpotlight.style.opacity = "0";
-    state.screensaverHudSetIndex =
-      (state.screensaverHudSetIndex + 1) % SCREENSAVER_HUD_SETS.length;
-    renderScreensaverHudChips(state.screensaverHudSetIndex, true);
+    dom.ssSpotlight.classList.remove("is-elevated");
 
     setTimeout(() => {
       state.screensaverIndex = (state.screensaverIndex + 1) % CLINICAL_MODULES.length;
       renderScreensaverSpotlight();
       dom.ssSpotlight.style.opacity = "1";
-    }, 300);
+    }, 280);
   }, EXHIBITION_CONFIG.screensaverCycleMs);
 }
 
@@ -1409,6 +1611,7 @@ function dismissScreensaver(event) {
   dom.screensaver.setAttribute("aria-hidden", "true");
   document.documentElement.classList.remove("is-screensaver-open");
   document.body.classList.remove("is-screensaver-open");
+  syncBackgroundSvgAnimations();
   setTimeout(() => {
     if (!state.screensaverActive) {
       dom.screensaver.hidden = true;
@@ -1419,9 +1622,366 @@ function dismissScreensaver(event) {
 
 function resetIdleTimer() {
   clearTimeout(idleTimerId);
-  if (!state.screensaverActive) {
+  if (!state.screensaverActive && !state.videoOpen) {
     idleTimerId = setTimeout(activateScreensaver, EXHIBITION_CONFIG.idleTimeoutMs);
   }
+}
+
+/* ============================================================================
+ * OFFLINE PRODUCT DEMO VIDEO PLAYER (LOOP + FULLSCREEN + IDLE LOCK)
+ * ============================================================================ */
+
+function formatVideoTime(sec) {
+  if (!Number.isFinite(sec) || sec < 0) return "00:00";
+  const whole = Math.floor(sec);
+  const m = Math.floor(whole / 60);
+  const s = whole % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function syncVideoPlayUI() {
+  if (!dom.vpVideo || !dom.vpPlayIcon || !dom.vpStage || !dom.vpPlayBtn) return;
+  const paused = dom.vpVideo.paused;
+  dom.vpStage.classList.toggle("is-paused", paused);
+  if (dom.videoModal) dom.videoModal.classList.toggle("is-paused", paused);
+  dom.vpPlayBtn.setAttribute("aria-label", paused ? "Play" : "Pause");
+  dom.vpPlayIcon.innerHTML = paused
+    ? '<path d="M8 5.5L19 12L8 18.5V5.5Z" />'
+    : '<rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" />';
+}
+
+function syncVideoLoopUI() {
+  const on = Boolean(state.videoLoop);
+  if (dom.vpVideo) dom.vpVideo.loop = on;
+  if (dom.vpLoopBtn) {
+    dom.vpLoopBtn.classList.toggle("is-on", on);
+    dom.vpLoopBtn.setAttribute("aria-pressed", String(on));
+    dom.vpLoopBtn.setAttribute("aria-label", on ? "Loop playback on" : "Loop playback off");
+  }
+  if (dom.vpLoopLabel) {
+    dom.vpLoopLabel.textContent = on ? "LOOP ON" : "LOOP OFF";
+  }
+}
+
+function syncVideoMuteUI() {
+  if (!dom.vpVideo || !dom.vpMuteIcon || !dom.vpMuteBtn) return;
+  const muted = dom.vpVideo.muted;
+  dom.vpMuteBtn.setAttribute("aria-pressed", String(muted));
+  dom.vpMuteBtn.setAttribute("aria-label", muted ? "Unmute" : "Mute");
+  dom.vpMuteIcon.innerHTML = muted
+    ? '<path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" /><path d="M16 9L21 15M21 9L16 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />'
+    : '<path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" /><path d="M15.5 8.5C16.8 9.8 16.8 14.2 15.5 15.5M18.5 6C21.2 8.7 21.2 15.3 18.5 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />';
+}
+
+function syncVideoProgressUI() {
+  if (!dom.vpVideo || !dom.vpSeek || !dom.vpTimeCurrent || !dom.vpTimeDuration) return;
+  const dur = dom.vpVideo.duration || 0;
+  const cur = dom.vpVideo.currentTime || 0;
+  const ratio = dur > 0 ? Math.min(1, Math.max(0, cur / dur)) : 0;
+  dom.vpSeek.value = String(Math.round(ratio * 1000));
+  dom.vpSeek.style.setProperty("--vp-progress", `${(ratio * 100).toFixed(2)}%`);
+  dom.vpTimeCurrent.textContent = formatVideoTime(cur);
+  dom.vpTimeDuration.textContent = formatVideoTime(dur);
+}
+
+function fitVideoStage() {
+  if (!state.videoOpen || !dom.videoModal || !dom.vpShell || !dom.vpStage || !dom.vpVideo) return;
+  const vw = dom.vpVideo.videoWidth;
+  const vh = dom.vpVideo.videoHeight;
+  const ratio = vw > 0 && vh > 0 ? vw / vh : (state.videoAspectRatio || 16 / 9);
+  state.videoAspectRatio = ratio;
+
+  const isFs = state.videoFullscreen || getFullscreenElement() === dom.videoModal;
+  if (isFs) {
+    dom.vpStage.style.width = "100vw";
+    dom.vpStage.style.height = "100vh";
+    dom.vpShell.style.width = "100vw";
+    return;
+  }
+
+  const isMobile = window.innerWidth <= 768;
+  const topbar = dom.vpShell.querySelector(".vp-topbar");
+  const topH = topbar ? topbar.getBoundingClientRect().height : 44;
+
+  const outerPadX = isMobile ? 16 : 28;
+  const outerPadY = isMobile ? 16 : 28;
+  const stagePadX = isMobile ? 12 : 16;
+  const stagePadY = isMobile ? 10 : 14;
+
+  const availW = Math.max(240, window.innerWidth - outerPadX - stagePadX);
+  const availH = Math.max(150, window.innerHeight - outerPadY - topH - stagePadY);
+
+  // Maximize video area while keeping exact native aspect ratio (zero black bars)
+  const cappedW = Math.min(availW, 1340);
+  let fitW = cappedW;
+  let fitH = fitW / ratio;
+  if (fitH > availH) {
+    fitH = availH;
+    fitW = fitH * ratio;
+  }
+
+  fitW = Math.floor(fitW);
+  fitH = Math.floor(fitH);
+  dom.vpStage.style.width = `${fitW}px`;
+  dom.vpStage.style.height = `${fitH}px`;
+  dom.vpShell.style.width = `${Math.max(300, fitW + stagePadX)}px`;
+}
+
+function syncVideoFullscreenUI() {
+  if (!dom.videoModal || !dom.vpFullscreenBtn || !dom.vpFullscreenLabel || !dom.vpFsIcon) return;
+  const isFs = state.videoFullscreen || getFullscreenElement() === dom.videoModal;
+  dom.videoModal.classList.toggle("is-fullscreen", isFs);
+  document.body.classList.toggle("is-video-fs", isFs && state.videoOpen);
+  dom.vpFullscreenBtn.setAttribute("aria-pressed", String(isFs));
+  dom.vpFullscreenLabel.textContent = isFs ? "Exit Fullscreen" : "Fullscreen";
+  dom.vpFsIcon.innerHTML = isFs
+    ? '<path d="M9 4V7.5C9 8.3 8.3 9 7.5 9H4M20 9H16.5C15.7 9 15 8.3 15 7.5V4M15 20V16.5C15 15.7 15.7 15 16.5 15H20M4 15H7.5C8.3 15 9 15.7 9 16.5V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />'
+    : '<path d="M4 9V5.5C4 4.7 4.7 4 5.5 4H9M15 4H18.5C19.3 4 20 4.7 20 5.5V9M20 15V18.5C20 19.3 19.3 20 18.5 20H15M9 20H5.5C4.7 20 4 19.3 4 18.5V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />';
+  requestAnimationFrame(fitVideoStage);
+}
+
+let videoControlsHideTimerId = null;
+let videoEndReturnTimerId = null;
+let videoSeeking = false;
+
+function cancelVideoEndAutoReturn() {
+  clearTimeout(videoEndReturnTimerId);
+  videoEndReturnTimerId = null;
+}
+const videoSwipe = { active: false, startX: 0, startY: 0, moved: false, justSwiped: false };
+
+function getDemoVideos(item) {
+  if (!item) return [];
+  if (Array.isArray(item.demoVideos) && item.demoVideos.length > 0) return item.demoVideos;
+  if (item.demoVideo) return [item.demoVideo];
+  return [];
+}
+
+function renderVideoPlaylistTabs() {
+  if (!dom.vpPlaylistTabs) return;
+  const list = state.videoPlaylist || [];
+  const multi = list.length > 1;
+  dom.vpPlaylistTabs.hidden = !multi;
+  if (dom.vpPrevBtn) dom.vpPrevBtn.hidden = !multi;
+  if (dom.vpNextBtn) dom.vpNextBtn.hidden = !multi;
+
+  dom.vpPlaylistTabs.innerHTML = "";
+  if (!multi) return;
+
+  list.forEach((item, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "vp-pl-tab" + (idx === state.videoIndex ? " is-active" : "");
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", String(idx === state.videoIndex));
+    btn.textContent = item.tabLabel || `${idx + 1}`;
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      loadVideoAtIndex(idx);
+    });
+    dom.vpPlaylistTabs.appendChild(btn);
+  });
+}
+
+function loadVideoAtIndex(idx) {
+  const list = state.videoPlaylist || [];
+  if (list.length === 0) return;
+  const wrapped = ((idx % list.length) + list.length) % list.length;
+  state.videoIndex = wrapped;
+  const videoMeta = list[wrapped];
+  state.videoAspectRatio = videoMeta.aspectRatio || 16 / 9;
+  state.videoOpenedAt = Date.now();
+  videoSeeking = false;
+  cancelVideoEndAutoReturn();
+  clearTimeout(videoControlsHideTimerId);
+
+  if (dom.vpBadge) dom.vpBadge.textContent = videoMeta.badge || "PRODUCT DEMO";
+  if (dom.vpTitle) dom.vpTitle.textContent = videoMeta.title || "Product Demo";
+  renderVideoPlaylistTabs();
+
+  const hasSrc = Boolean(videoMeta.src);
+  if (!hasSrc) {
+    // Show polished placeholder slot cleanly (no broken video tag)
+    dom.vpVideo.pause();
+    dom.vpVideo.removeAttribute("src");
+    dom.vpVideo.load();
+    if (dom.vpStage) {
+      dom.vpStage.classList.add("is-placeholder");
+      dom.vpStage.classList.remove("is-paused");
+    }
+    if (dom.videoModal) {
+      dom.videoModal.classList.add("is-placeholder");
+      dom.videoModal.classList.remove("is-paused", "is-controls-visible");
+    }
+    if (dom.vpPlaceholder) dom.vpPlaceholder.hidden = false;
+    if (dom.vpPhTitle) dom.vpPhTitle.textContent = videoMeta.placeholderTitle || videoMeta.title || "Coming Soon";
+    if (dom.vpPhSub) dom.vpPhSub.textContent = videoMeta.placeholderSub || "Coming soon.";
+    fitVideoStage();
+    return;
+  }
+
+  if (dom.vpStage) dom.vpStage.classList.remove("is-placeholder");
+  if (dom.videoModal) dom.videoModal.classList.remove("is-placeholder");
+  if (dom.vpPlaceholder) dom.vpPlaceholder.hidden = true;
+
+  dom.vpVideo.loop = Boolean(state.videoLoop);
+  dom.vpVideo.autoplay = true;
+  dom.vpVideo.muted = false;
+  dom.vpVideo.src = videoMeta.src;
+
+  // Start with progress bar hidden during auto-playback
+  dom.videoModal.classList.remove("is-controls-visible", "is-paused");
+
+  // Optimistically show playing state immediately so center pause overlay never flashes on open
+  if (dom.vpStage) dom.vpStage.classList.remove("is-paused");
+  if (dom.vpPlayBtn) dom.vpPlayBtn.setAttribute("aria-label", "Pause");
+  if (dom.vpPlayIcon) {
+    dom.vpPlayIcon.innerHTML = '<rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" />';
+  }
+
+  syncVideoFullscreenUI();
+  syncVideoLoopUI();
+  fitVideoStage();
+  syncVideoProgressUI();
+  syncVideoMuteUI();
+
+  dom.vpVideo.load();
+  const p = dom.vpVideo.play();
+  if (p && typeof p.then === "function") {
+    p.then(() => {
+      syncVideoPlayUI();
+    }).catch(() => {
+      // Fallback to muted autoplay if browser blocks unmuted autoplay
+      if (!state.videoOpen) return;
+      dom.vpVideo.muted = true;
+      syncVideoMuteUI();
+      const p2 = dom.vpVideo.play();
+      if (p2 && typeof p2.then === "function") {
+        p2.then(syncVideoPlayUI).catch(syncVideoPlayUI);
+      } else {
+        syncVideoPlayUI();
+      }
+    });
+  } else {
+    syncVideoPlayUI();
+  }
+}
+
+function stepVideoPlaylist(delta) {
+  if (!state.videoOpen || (state.videoPlaylist || []).length < 2) return;
+  loadVideoAtIndex(state.videoIndex + delta);
+}
+
+function hideVideoControls() {
+  clearTimeout(videoControlsHideTimerId);
+  if (!dom.videoModal) return;
+  if (dom.vpVideo && dom.vpVideo.paused) return;
+  if (videoSeeking) return;
+  dom.videoModal.classList.remove("is-controls-visible");
+}
+
+function showVideoControlsTemporarily(delayMs = 2400) {
+  if (!dom.videoModal || !state.videoOpen) return;
+  if (dom.vpStage && dom.vpStage.classList.contains("is-placeholder")) return;
+  syncVideoProgressUI();
+  dom.videoModal.classList.add("is-controls-visible");
+  clearTimeout(videoControlsHideTimerId);
+  if (dom.vpVideo && !dom.vpVideo.paused && !videoSeeking) {
+    videoControlsHideTimerId = setTimeout(hideVideoControls, delayMs);
+  }
+}
+
+function openVideoPlayer(videosInput, startIndex = 0) {
+  const list = Array.isArray(videosInput) ? videosInput : (videosInput ? [videosInput] : []);
+  if (list.length === 0 || !dom.videoModal || !dom.vpVideo) return;
+  // Pause the 60s idle screensaver timer while video is active (stays looping indefinitely)
+  state.videoOpen = true;
+  state.videoFullscreen = false;
+  state.videoLoop = true;
+  state.videoPlaylist = list;
+  clearTimeout(idleTimerId);
+  clearTimeout(videoControlsHideTimerId);
+
+  dom.videoModal.hidden = false;
+  document.documentElement.classList.add("is-screensaver-open");
+  document.body.classList.add("is-screensaver-open", "is-video-open");
+  syncBackgroundSvgAnimations();
+  loadVideoAtIndex(startIndex);
+}
+
+function closeVideoPlayer() {
+  if (!dom.videoModal || !dom.vpVideo) return;
+  if (getFullscreenElement() === dom.videoModal) {
+    try {
+      if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    } catch (_) {}
+  }
+  dom.vpVideo.pause();
+  dom.vpVideo.removeAttribute("src");
+  dom.vpVideo.load();
+
+  clearTimeout(videoControlsHideTimerId);
+  cancelVideoEndAutoReturn();
+  videoSeeking = false;
+  state.videoOpen = false;
+  state.videoFullscreen = false;
+  state.videoPlaylist = [];
+  state.videoIndex = 0;
+  if (dom.vpStage) dom.vpStage.classList.remove("is-placeholder", "is-paused");
+  if (dom.vpPlaceholder) dom.vpPlaceholder.hidden = true;
+  dom.videoModal.classList.remove("is-fullscreen", "is-controls-visible", "is-paused", "is-placeholder");
+  dom.videoModal.hidden = true;
+  document.documentElement.classList.remove("is-screensaver-open");
+  document.body.classList.remove("is-screensaver-open", "is-video-open", "is-video-fs");
+  syncVideoFullscreenUI();
+  syncBackgroundSvgAnimations();
+  resetIdleTimer();
+}
+
+function toggleVideoPlayPause() {
+  if (!dom.vpVideo || !state.videoOpen) return;
+  if (dom.vpVideo.paused) {
+    dom.vpVideo.play().catch(() => {});
+  } else {
+    dom.vpVideo.pause();
+  }
+  syncVideoPlayUI();
+}
+
+function toggleVideoFullscreen() {
+  if (!dom.videoModal || !state.videoOpen) return;
+  const currentlyFs = state.videoFullscreen || getFullscreenElement() === dom.videoModal;
+  if (!currentlyFs) {
+    state.videoFullscreen = true;
+    // Immediately auto-hide floating topbar & progress bar in fullscreen while playing
+    if (dom.vpVideo && !dom.vpVideo.paused && !videoSeeking) {
+      clearTimeout(videoControlsHideTimerId);
+      dom.videoModal.classList.remove("is-controls-visible");
+    }
+    try {
+      if (dom.videoModal.requestFullscreen) {
+        dom.videoModal.requestFullscreen().catch(() => {});
+      } else if (dom.videoModal.webkitRequestFullscreen) {
+        dom.videoModal.webkitRequestFullscreen();
+      }
+    } catch (_) {}
+  } else {
+    state.videoFullscreen = false;
+    if (getFullscreenElement() === dom.videoModal) {
+      try {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      } catch (_) {}
+    }
+  }
+  syncVideoFullscreenUI();
 }
 
 /* ============================================================================
@@ -1470,6 +2030,7 @@ function bindEvents() {
     dom.btnLogoHome.addEventListener("click", (e) => {
       e.stopPropagation();
       if (state.modalOpen) closeBrochureModal();
+      closeVideoPlayer();
       closeQuickQrModal();
       closeContactWallModal();
       closeBrochureImageViewer();
@@ -1515,8 +2076,262 @@ function bindEvents() {
   if (dom.btnFullscreen) {
     dom.btnFullscreen.addEventListener("click", toggleFullscreen);
   }
-  document.addEventListener("fullscreenchange", syncFullscreenButton);
-  document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
+  document.addEventListener("fullscreenchange", () => {
+    syncFullscreenButton();
+    if (state.videoOpen) {
+      if (getFullscreenElement() === dom.videoModal) {
+        state.videoFullscreen = true;
+      } else if (state.videoFullscreen && !getFullscreenElement()) {
+        state.videoFullscreen = false;
+      }
+      syncVideoFullscreenUI();
+    }
+  });
+  document.addEventListener("webkitfullscreenchange", () => {
+    syncFullscreenButton();
+    if (state.videoOpen) syncVideoFullscreenUI();
+  });
+
+  // Hero video trigger bindings (Workflow: CMS 2-video playlist & BioFusion; Body View: BioView C100)
+  if (dom.wfHeroMedia) {
+    dom.wfHeroMedia.addEventListener("click", (e) => {
+      const vids = getDemoVideos(WORKFLOW_NODES[state.activeWorkflowId]);
+      if (vids.length > 0) {
+        e.stopPropagation();
+        openVideoPlayer(vids, 0);
+      }
+    });
+  }
+  if (dom.wfVideoPill) {
+    dom.wfVideoPill.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const vids = getDemoVideos(WORKFLOW_NODES[state.activeWorkflowId]);
+      if (vids.length > 0) openVideoPlayer(vids, 0);
+    });
+  }
+  if (dom.detailHeroMedia) {
+    dom.detailHeroMedia.addEventListener("click", (e) => {
+      const vids = getDemoVideos(getModuleById(state.activeModuleId));
+      if (vids.length > 0) {
+        e.stopPropagation();
+        openVideoPlayer(vids, 0);
+      }
+    });
+  }
+  if (dom.detailVideoPill) {
+    dom.detailVideoPill.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const vids = getDemoVideos(getModuleById(state.activeModuleId));
+      if (vids.length > 0) openVideoPlayer(vids, 0);
+    });
+  }
+  if (dom.vpPrevBtn) {
+    dom.vpPrevBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepVideoPlaylist(-1);
+    });
+  }
+  if (dom.vpNextBtn) {
+    dom.vpNextBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepVideoPlaylist(1);
+    });
+  }
+  if (dom.vpPhBackBtn) {
+    dom.vpPhBackBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      loadVideoAtIndex(0);
+    });
+  }
+
+  // Video player modal controls
+  if (dom.vpCloseBtn) {
+    dom.vpCloseBtn.addEventListener("click", closeVideoPlayer);
+  }
+  if (dom.vpFullscreenBtn) {
+    dom.vpFullscreenBtn.addEventListener("click", toggleVideoFullscreen);
+  }
+  if (dom.vpPlayBtn) {
+    dom.vpPlayBtn.addEventListener("click", toggleVideoPlayPause);
+  }
+  if (dom.vpTopbar) {
+    dom.vpTopbar.addEventListener("pointerenter", () => {
+      cancelVideoEndAutoReturn();
+      if (state.videoFullscreen) showVideoControlsTemporarily(3600);
+    });
+    dom.vpTopbar.addEventListener("pointerdown", () => {
+      cancelVideoEndAutoReturn();
+      if (state.videoFullscreen) showVideoControlsTemporarily(3600);
+    });
+  }
+  if (dom.videoModal) {
+    dom.videoModal.addEventListener("mousemove", (e) => {
+      if (!state.videoOpen || !state.videoFullscreen) return;
+      if (Math.abs(e.movementX) > 0 || Math.abs(e.movementY) > 0) {
+        cancelVideoEndAutoReturn();
+        showVideoControlsTemporarily(2400);
+      }
+    });
+  }
+  if (dom.vpControls) {
+    // Prevent clicks/drags on control bar from toggling play/pause on parent stage
+    dom.vpControls.addEventListener("click", (e) => {
+      cancelVideoEndAutoReturn();
+      e.stopPropagation();
+    });
+    dom.vpControls.addEventListener("pointerenter", () => {
+      cancelVideoEndAutoReturn();
+      showVideoControlsTemporarily(3200);
+    });
+    dom.vpControls.addEventListener("pointerdown", () => {
+      cancelVideoEndAutoReturn();
+      showVideoControlsTemporarily(3200);
+    });
+  }
+  if (dom.vpStage) {
+    dom.vpStage.addEventListener("pointerdown", (e) => {
+      if ((state.videoPlaylist || []).length < 2) return;
+      if (dom.vpControls && dom.vpControls.contains(e.target)) return;
+      if (e.target.closest && e.target.closest(".vp-nav-arrow, .vp-ph-back-btn")) return;
+      videoSwipe.active = true;
+      videoSwipe.startX = e.clientX;
+      videoSwipe.startY = e.clientY;
+      videoSwipe.moved = false;
+      videoSwipe.justSwiped = false;
+    });
+    dom.vpStage.addEventListener("pointermove", (e) => {
+      if (!videoSwipe.active) return;
+      const dx = e.clientX - videoSwipe.startX;
+      const dy = e.clientY - videoSwipe.startY;
+      if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy)) {
+        videoSwipe.moved = true;
+      }
+    });
+    dom.vpStage.addEventListener("pointerup", (e) => {
+      if (!videoSwipe.active) return;
+      const dx = e.clientX - videoSwipe.startX;
+      const dy = e.clientY - videoSwipe.startY;
+      videoSwipe.active = false;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        videoSwipe.justSwiped = true;
+        stepVideoPlaylist(dx < 0 ? 1 : -1);
+        setTimeout(() => { videoSwipe.justSwiped = false; }, 120);
+      }
+    });
+    dom.vpStage.addEventListener("pointercancel", () => {
+      videoSwipe.active = false;
+    });
+    dom.vpStage.addEventListener("click", (e) => {
+      if (videoSwipe.justSwiped) return;
+      if (dom.vpControls && dom.vpControls.contains(e.target)) return;
+      if (dom.vpStage.classList.contains("is-placeholder")) return;
+      if (e.target.closest && e.target.closest(".vp-nav-arrow, .vp-ph-back-btn")) return;
+      // Guard against accidental immediate tap right as the modal opens
+      if (Date.now() - state.videoOpenedAt < 250) return;
+      toggleVideoPlayPause();
+    });
+    // Reveal progress bar transiently when moving mouse over video (ignoring initial open frame)
+    dom.vpStage.addEventListener("mousemove", (e) => {
+      if (!state.videoOpen || Date.now() - state.videoOpenedAt < 450) return;
+      if (Math.abs(e.movementX) > 0 || Math.abs(e.movementY) > 0) {
+        showVideoControlsTemporarily(2400);
+      }
+    });
+    dom.vpStage.addEventListener("mouseleave", () => {
+      if (dom.vpVideo && !dom.vpVideo.paused && !videoSeeking) {
+        clearTimeout(videoControlsHideTimerId);
+        videoControlsHideTimerId = setTimeout(hideVideoControls, 700);
+      }
+    });
+  }
+  if (dom.vpMuteBtn) {
+    dom.vpMuteBtn.addEventListener("click", () => {
+      if (!dom.vpVideo) return;
+      dom.vpVideo.muted = !dom.vpVideo.muted;
+      syncVideoMuteUI();
+      showVideoControlsTemporarily(2400);
+    });
+  }
+  if (dom.vpLoopBtn) {
+    dom.vpLoopBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      state.videoLoop = !state.videoLoop;
+      if (state.videoLoop) cancelVideoEndAutoReturn();
+      syncVideoLoopUI();
+      showVideoControlsTemporarily(2400);
+    });
+  }
+  if (dom.vpSeek) {
+    dom.vpSeek.addEventListener("pointerdown", () => {
+      videoSeeking = true;
+      showVideoControlsTemporarily(4000);
+    });
+    dom.vpSeek.addEventListener("pointerup", () => {
+      videoSeeking = false;
+      showVideoControlsTemporarily(2400);
+    });
+    dom.vpSeek.addEventListener("input", () => {
+      if (!dom.vpVideo || !Number.isFinite(dom.vpVideo.duration) || dom.vpVideo.duration <= 0) return;
+      const ratio = Number(dom.vpSeek.value) / 1000;
+      dom.vpVideo.currentTime = ratio * dom.vpVideo.duration;
+      syncVideoProgressUI();
+      showVideoControlsTemporarily(2600);
+    });
+    dom.vpSeek.addEventListener("change", () => {
+      videoSeeking = false;
+      showVideoControlsTemporarily(2200);
+    });
+  }
+  if (dom.vpVideo) {
+    dom.vpVideo.addEventListener("timeupdate", () => {
+      // Skip progress bar DOM repaints while controls are hidden for smoother playback
+      if (!state.videoOpen || !dom.videoModal) return;
+      const visible =
+        dom.videoModal.classList.contains("is-controls-visible") ||
+        dom.vpVideo.paused ||
+        videoSeeking;
+      if (visible) syncVideoProgressUI();
+    });
+    dom.vpVideo.addEventListener("loadedmetadata", () => {
+      syncVideoProgressUI();
+      fitVideoStage();
+    });
+    dom.vpVideo.addEventListener("play", () => {
+      cancelVideoEndAutoReturn();
+      syncVideoPlayUI();
+      if (Date.now() - state.videoOpenedAt >= 450) {
+        clearTimeout(videoControlsHideTimerId);
+        videoControlsHideTimerId = setTimeout(hideVideoControls, 1800);
+      }
+    });
+    dom.vpVideo.addEventListener("pause", () => {
+      syncVideoPlayUI();
+      syncVideoProgressUI();
+      if (dom.videoModal) dom.videoModal.classList.add("is-controls-visible");
+      clearTimeout(videoControlsHideTimerId);
+    });
+    dom.vpVideo.addEventListener("ended", () => {
+      // When LOOP OFF finishes playing with no further interaction, return cleanly to the previous page
+      if (!state.videoOpen || state.videoLoop) return;
+      cancelVideoEndAutoReturn();
+      videoEndReturnTimerId = setTimeout(() => {
+        if (state.videoOpen && !state.videoLoop && dom.vpVideo && dom.vpVideo.ended) {
+          closeVideoPlayer();
+        }
+      }, 600);
+    });
+    dom.vpVideo.addEventListener("volumechange", syncVideoMuteUI);
+  }
+  window.addEventListener("resize", () => {
+    if (state.videoOpen) fitVideoStage();
+  });
+  if (dom.videoModal) {
+    dom.videoModal.addEventListener("click", (e) => {
+      if (e.target === dom.videoModal && !state.videoFullscreen) {
+        closeVideoPlayer();
+      }
+    });
+  }
 
   dom.hotspotGroups.forEach((group) => {
     const activate = () => selectModule(group.dataset.module);
@@ -1536,6 +2351,35 @@ function bindEvents() {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         activate();
+      }
+    });
+  });
+
+  // Direct-play shortcut on animated corner play badges in the connectivity topology
+  document.querySelectorAll(".wf-demo-badge[data-wf-play]").forEach((badge) => {
+    badge.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const wfId = badge.getAttribute("data-wf-play");
+      if (!wfId) return;
+      selectWorkflowNode(wfId, true);
+      const vids = getDemoVideos(WORKFLOW_NODES[wfId]);
+      if (vids.length > 0) openVideoPlayer(vids, 0);
+    });
+  });
+
+  // Standalone BioView C100 quick-demo card on connectivity diagram
+  document.querySelectorAll("[data-module-play]").forEach((el) => {
+    const launch = (e) => {
+      e.stopPropagation();
+      const modId = el.getAttribute("data-module-play");
+      const vids = getDemoVideos(getModuleById(modId));
+      if (vids.length > 0) openVideoPlayer(vids, 0);
+    };
+    el.addEventListener("click", launch);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        launch(e);
       }
     });
   });
@@ -1585,7 +2429,23 @@ function bindEvents() {
   });
 
   document.addEventListener("keydown", (e) => {
+    if (state.videoOpen && (state.videoPlaylist || []).length > 1) {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepVideoPlaylist(1);
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepVideoPlaylist(-1);
+        return;
+      }
+    }
     if (e.key === "Escape") {
+      if (state.videoOpen) {
+        closeVideoPlayer();
+        return;
+      }
       if (dom.brochureViewerModal && !dom.brochureViewerModal.hidden) closeBrochureImageViewer();
       if (dom.contactWallModal && !dom.contactWallModal.hidden) closeContactWallModal();
       if (state.modalOpen) closeBrochureModal();
