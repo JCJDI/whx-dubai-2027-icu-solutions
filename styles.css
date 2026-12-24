@@ -5107,7 +5107,7 @@ body.is-screensaver-open {
 
 .video-player-modal.is-fullscreen .vp-video {
   max-height: none;
-  object-fit: cover;
+  object-fit: contain;
   background: #000000;
 }
 
