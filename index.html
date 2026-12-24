@@ -6,7 +6,7 @@
   <title>Connecting Every Moment of Critical Care | Biolight ICU Solutions</title>
   <link rel="icon" type="image/png" href="./assets/blt-favicon.png?v=2" />
   <link rel="apple-touch-icon" href="./assets/blt-favicon.png?v=2" />
-  <link rel="stylesheet" href="styles.css?v=51" />
+  <link rel="stylesheet" href="styles.css?v=60" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -318,13 +318,13 @@
                 <span id="detail-badge" class="detail-badge">Hemodynamics</span>
                 <span id="detail-zone" class="detail-zone">Vascular &amp; Perfusion</span>
               </div>
-              <button type="button" id="detail-video-pill" class="hero-video-pill" hidden aria-label="Open product demo">
+              <button type="button" id="detail-video-pill" class="hero-video-pill" hidden aria-label="Open product showcase">
                 <span class="hero-video-icon" aria-hidden="true">
                   <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
                     <path d="M4 2.8L13 8L4 13.2V2.8Z" />
                   </svg>
                 </span>
-                <span id="detail-video-label">Watch Demo</span>
+                <span id="detail-video-label">Play</span>
               </button>
             </div>
 
@@ -628,12 +628,12 @@
                 </g>
 
                 <!-- STANDALONE QUICK DEMO: BioView C100 (Upper Right Corner, No Data Link) -->
-                <g class="wf-c100-chip" data-module-play="diagnostic-gases" role="button" tabindex="0" aria-label="BioView C100 Airway Demo" filter="url(#cardShadow)">
+                <g class="wf-c100-chip" data-module-play="diagnostic-gases" role="button" tabindex="0" aria-label="BioView C100 Airway Scope" filter="url(#cardShadow)">
                   <rect class="wf-card wf-card--c100" x="720" y="16" width="228" height="84" rx="18" />
                   <rect class="wf-sheen" x="721" y="17" width="226" height="36" rx="17" />
                   <rect class="wf-thumb-bg" x="730" y="24" width="48" height="68" rx="10" />
                   <image href="./assets/wf-icon-c100.png" x="734" y="27" width="40" height="62" preserveAspectRatio="xMidYMid meet" />
-                  <text class="wf-c100-kicker" x="790" y="42">AIRWAY DEMO</text>
+                  <text class="wf-c100-kicker" x="790" y="42">AIRWAY SCOPE</text>
                   <text class="wf-c100-title" x="790" y="63">BioView C100</text>
                   <text class="wf-c100-sub" x="790" y="81">720P HD · IP67</text>
                   <g class="wf-demo-badge" aria-hidden="true">
@@ -692,13 +692,13 @@
               <div class="detail-hero-overlay">
                 <span id="wf-detail-role" class="detail-badge">BEDSIDE CORE HUB</span>
               </div>
-              <button type="button" id="wf-video-pill" class="hero-video-pill" hidden aria-label="Open product demo">
+              <button type="button" id="wf-video-pill" class="hero-video-pill" hidden aria-label="Open product showcase">
                 <span class="hero-video-icon" aria-hidden="true">
                   <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
                     <path d="M4 2.8L13 8L4 13.2V2.8Z" />
                   </svg>
                 </span>
-                <span id="wf-video-label">Watch Demo</span>
+                <span id="wf-video-label">Play</span>
               </button>
             </div>
 
@@ -998,8 +998,8 @@
     <div id="vp-shell" class="vp-shell">
       <div class="vp-topbar">
         <div class="vp-title-wrap">
-          <span id="vp-badge" class="detail-badge">PRODUCT DEMO</span>
-          <h2 id="vp-title" class="vp-title">Product Demo</h2>
+          <span id="vp-badge" class="detail-badge">PRODUCT</span>
+          <h2 id="vp-title" class="vp-title">Product Showcase</h2>
         </div>
         <div id="vp-playlist-tabs" class="vp-playlist-tabs" role="tablist" aria-label="Demo sections" hidden></div>
         <div class="vp-actions">
@@ -1032,9 +1032,9 @@
               </svg>
             </div>
             <span class="detail-badge">COMING SOON</span>
-            <h3 id="vp-ph-title" class="vp-ph-title">Part 2 Coming Soon</h3>
+            <h3 id="vp-ph-title" class="vp-ph-title">Coming Soon</h3>
             <p id="vp-ph-sub" class="vp-ph-sub"></p>
-            <button type="button" id="vp-ph-back-btn" class="vp-ph-back-btn">← Back to Part 1</button>
+            <button type="button" id="vp-ph-back-btn" class="vp-ph-back-btn">← Back</button>
           </div>
         </div>
 
@@ -1339,6 +1339,9 @@
             </g>
           </svg>
 
+          <!-- Dynamic Organ-Locked Leader Lines & Target Dots (Desktop & Mobile) -->
+          <svg id="ss-callout-lines" class="ss-callout-lines" aria-hidden="true"></svg>
+
           <!-- 4 Levitating Frosted-Glass HUD Telemetry Chips (Auto-Rotating Highlights) -->
           <div class="ss-float-chip ss-float-chip--1" data-chip-slot="0">
             <span class="chip-dot"></span>
@@ -1436,6 +1439,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=40"></script>
+  <script src="app.js?v=46"></script>
 </body>
 </html>

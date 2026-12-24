@@ -34,15 +34,15 @@ const SCREENSAVER_HUD_SETS = [
   ]
 ];
 
-// Measured exact organ center coordinates (%) on body-3d-glass-clean.png (864×1152)
+// Measured exact organ center coordinates (%) on the 720×1280 rotating 3D body video (frame 0)
 const ORGAN_BEACON_POS = {
-  "cns-activity": { x: 50.0, y: 10.3 },
-  "diagnostic-gases": { x: 50.0, y: 20.3 },
-  "cardiac-respiratory": { x: 50.8, y: 29.4 },
-  hemodynamics: { x: 64.5, y: 32.8 },
-  "renal-care": { x: 50.0, y: 40.0 },
-  biofluid: { x: 50.0, y: 50.1 },
-  "nmt-oximetry": { x: 30.8, y: 47.4 }
+  "cns-activity": { x: 50.0, y: 10.9 },
+  "diagnostic-gases": { x: 50.0, y: 21.0 },
+  "cardiac-respiratory": { x: 43.2, y: 29.0 },
+  hemodynamics: { x: 52.8, y: 30.2 },
+  "renal-care": { x: 57.5, y: 40.2 },
+  biofluid: { x: 50.0, y: 50.2 },
+  "nmt-oximetry": { x: 26.8, y: 47.0 }
 };
 
 /**
@@ -117,9 +117,9 @@ const CLINICAL_MODULES = [
     },
     demoVideo: {
       src: "./assets/videos/bioview-c100-demo.mp4",
-      badge: "BIOVIEW C100 DEMO",
+      badge: "BIOVIEW C100",
       title: "BioView C100 Series Video Laryngoscope",
-      label: "C100 Demo",
+      label: "BioView C100",
       aspectRatio: 16 / 9
     },
     tagline:
@@ -445,9 +445,9 @@ const WORKFLOW_NODES = {
     heroPosition: "right center",
     demoVideo: {
       src: "./assets/videos/biofusion-pump-demo.mp4",
-      badge: "INFUSION PUMP DEMO",
+      badge: "BIOFUSION P / S / M",
       title: "BioFusion S Series Infusion & Syringe Pump",
-      label: "Pump Demo",
+      label: "BioFusion",
       aspectRatio: 16 / 9
     },
     tagline:
@@ -555,20 +555,18 @@ const WORKFLOW_NODES = {
     demoVideos: [
       {
         src: "./assets/videos/biovision-cms-demo.mp4",
-        badge: "CMS · PART 1",
-        tabLabel: "Part 1",
-        title: "BioVision Central Monitoring System",
+        badge: "CMS DEMO · FUSION VIEW",
+        tabLabel: "Fusion View",
+        title: "BioVision CMS — Fusion View",
         label: "CMS Demo",
         aspectRatio: 16 / 10
       },
       {
-        src: "", // Ready for Part 2: e.g. "./assets/videos/biovision-cms-part2.mp4"
-        badge: "CMS · PART 2",
-        tabLabel: "Part 2",
-        title: "BioVision CMS — Part 2",
-        placeholderTitle: "BioVision CMS — Part 2",
-        placeholderSub: "Coming soon. Tap Part 1 or swipe to return.",
-        aspectRatio: 16 / 10
+        src: "./assets/videos/biovision-cms-part2.mp4",
+        badge: "CMS DEMO · SEPSIS VIEW",
+        tabLabel: "Sepsis View",
+        title: "BioVision CMS — Sepsis View",
+        aspectRatio: 16 / 9
       }
     ],
     tagline:
@@ -835,6 +833,9 @@ const dom = {
   contactWallFrame: document.getElementById("contact-wall-frame"),
 
   screensaver: document.getElementById("screensaver"),
+  ssHoloStage: document.querySelector(".ss-holo-stage"),
+  ssBody3dWrap: document.querySelector(".ss-body-3d-wrap"),
+  ssCalloutLines: document.getElementById("ss-callout-lines"),
   ssOrganBeacon: document.getElementById("ss-organ-beacon"),
   ssBody3dVideo: document.getElementById("ss-body-3d-video"),
   ssBody3dImg: document.getElementById("ss-body-3d-img"),
@@ -996,7 +997,7 @@ function updateDetailPanelContent(mod) {
   if (dom.detailVideoPill) {
     dom.detailVideoPill.hidden = !hasVideo;
     if (hasVideo && dom.detailVideoLabel) {
-      dom.detailVideoLabel.textContent = modVideos[0].label || "Watch Demo";
+      dom.detailVideoLabel.textContent = modVideos[0].label || "Open";
     }
   }
 }
@@ -1067,46 +1068,94 @@ function syncBackgroundSvgAnimations() {
 }
 
 /* ============================================================================
- * 3D ROTATING TRANSPARENT WEBM BODY (WITH SAFARI / iOS PNG FALLBACK)
+ * 3D ROTATING HUMAN BODY VIDEO
+ *   - Chrome / Edge / Firefox / Android: VP9 Alpha WebM (native transparency)
+ *   - Mac Safari / iPhone / iPad / iOS WeChat: H.264 MP4 + multiply blend
+ *   - Fallback: static transparent PNG if video fails
  * ============================================================================ */
 
-let body3dWebmChecked = false;
-let body3dWebmSupported = false;
+let body3dVideoMode = "none"; // "webm" | "mp4" | "png"
+let body3dInitDone = false;
 
 function canUseTransparentWebm() {
-  if (body3dWebmChecked) return body3dWebmSupported;
-  body3dWebmChecked = true;
   if (!dom.ssBody3dVideo) return false;
+  if (new URLSearchParams(window.location.search).get("body3d") === "mp4") return false;
   const ua = navigator.userAgent || "";
   const isIOS = /iP(ad|hone|od)/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const isSafari = /Safari/i.test(ua) && !/Chrome|Chromium|Edg|OPR|Firefox|Android/i.test(ua);
-  if (isIOS || isSafari) {
-    body3dWebmSupported = false;
-    return false;
-  }
+  if (isIOS || isSafari) return false;
   const support = dom.ssBody3dVideo.canPlayType('video/webm; codecs="vp9"');
-  body3dWebmSupported = support === "probably" || support === "maybe";
-  return body3dWebmSupported;
+  return support === "probably" || support === "maybe";
+}
+
+function setBody3dVideoSource(mode) {
+  if (!dom.ssBody3dVideo) return;
+  body3dVideoMode = mode;
+  const useMultiply = mode === "mp4";
+  if (dom.ssBody3dWrap) {
+    dom.ssBody3dWrap.classList.toggle("is-mp4-multiply", useMultiply);
+  }
+  dom.ssBody3dVideo.classList.toggle("is-mp4-multiply", useMultiply);
+
+  if (mode === "webm") {
+    dom.ssBody3dVideo.src = "./assets/videos/glass-body-rotation-alpha.webm";
+    dom.ssBody3dVideo.load();
+  } else if (mode === "mp4") {
+    dom.ssBody3dVideo.src = "./assets/videos/glass-body-rotation-ios.mp4";
+    dom.ssBody3dVideo.load();
+  } else {
+    dom.ssBody3dVideo.hidden = true;
+    if (dom.ssBody3dImg) {
+      dom.ssBody3dImg.classList.remove("is-webm-active", "is-video-active");
+    }
+    if (dom.ssBody3dWrap) dom.ssBody3dWrap.classList.remove("is-mp4-multiply");
+  }
+  syncBody3dWebmPlayback();
 }
 
 function initBody3dWebm() {
-  if (!dom.ssBody3dVideo || !canUseTransparentWebm()) return;
+  if (!dom.ssBody3dVideo || body3dInitDone) return;
+  body3dInitDone = true;
+
+  dom.ssBody3dVideo.muted = true;
+  dom.ssBody3dVideo.defaultMuted = true;
+  dom.ssBody3dVideo.loop = true;
+  dom.ssBody3dVideo.playsInline = true;
+  dom.ssBody3dVideo.setAttribute("playsinline", "");
+  dom.ssBody3dVideo.setAttribute("webkit-playsinline", "");
+  dom.ssBody3dVideo.setAttribute("muted", "");
+
   dom.ssBody3dVideo.addEventListener("loadeddata", () => {
     dom.ssBody3dVideo.hidden = false;
-    if (dom.ssBody3dImg) dom.ssBody3dImg.classList.add("is-webm-active");
+    if (dom.ssBody3dImg) {
+      dom.ssBody3dImg.classList.add("is-webm-active", "is-video-active");
+    }
+    syncBody3dWebmPlayback();
+    requestAnimationFrame(layoutScreensaverChipsAndLines);
   });
+
   dom.ssBody3dVideo.addEventListener("error", () => {
-    body3dWebmSupported = false;
-    dom.ssBody3dVideo.hidden = true;
-    if (dom.ssBody3dImg) dom.ssBody3dImg.classList.remove("is-webm-active");
+    if (body3dVideoMode === "webm") {
+      setBody3dVideoSource("mp4");
+    } else if (body3dVideoMode === "mp4") {
+      setBody3dVideoSource("png");
+    }
   });
-  dom.ssBody3dVideo.muted = true;
-  dom.ssBody3dVideo.loop = true;
-  dom.ssBody3dVideo.src = "./assets/videos/glass-body-rotation-alpha.webm";
+
+  // iOS Low Power Mode autoplay retry on first user touch
+  const retryPlay = () => {
+    if (body3dVideoMode === "webm" || body3dVideoMode === "mp4") {
+      syncBody3dWebmPlayback();
+    }
+  };
+  document.addEventListener("touchstart", retryPlay, { passive: true, once: true });
+  document.addEventListener("pointerdown", retryPlay, { passive: true, once: true });
+
+  setBody3dVideoSource(canUseTransparentWebm() ? "webm" : "mp4");
 }
 
 function syncBody3dWebmPlayback() {
-  if (!dom.ssBody3dVideo || !body3dWebmSupported) return;
+  if (!dom.ssBody3dVideo || (body3dVideoMode !== "webm" && body3dVideoMode !== "mp4")) return;
   const shouldPlay = state.screensaverActive && !state.videoOpen && !state.loopCarouselOpen;
   if (shouldPlay) {
     const p = dom.ssBody3dVideo.play();
@@ -1185,7 +1234,7 @@ function selectWorkflowNode(nodeId, skipAnimation = false) {
     if (dom.wfVideoPill) {
       dom.wfVideoPill.hidden = !hasWfVideo;
       if (hasWfVideo && dom.wfVideoLabel) {
-        dom.wfVideoLabel.textContent = wfVideos[0].label || "Watch Demo";
+        dom.wfVideoLabel.textContent = wfVideos[0].label || "Open";
       }
     }
     dom.wfDetailRole.textContent = nodeData.role;
@@ -1516,14 +1565,116 @@ function getHudSetIndexForModule(modId) {
   return found >= 0 ? found : 0;
 }
 
+function getRenderedBodyContentBox() {
+  if (!dom.ssHoloStage || !dom.ssBody3dWrap) return null;
+  const stageRect = dom.ssHoloStage.getBoundingClientRect();
+  const wrapRect = dom.ssBody3dWrap.getBoundingClientRect();
+  if (!stageRect.width || !stageRect.height || !wrapRect.width || !wrapRect.height) return null;
+
+  let natW = 720;
+  let natH = 1280;
+  if (dom.ssBody3dVideo && !dom.ssBody3dVideo.hidden && dom.ssBody3dVideo.videoWidth > 0) {
+    natW = dom.ssBody3dVideo.videoWidth;
+    natH = dom.ssBody3dVideo.videoHeight;
+  } else if (dom.ssBody3dImg && !dom.ssBody3dImg.classList.contains("is-video-active") && dom.ssBody3dImg.naturalWidth > 0) {
+    natW = dom.ssBody3dImg.naturalWidth;
+    natH = dom.ssBody3dImg.naturalHeight;
+  }
+
+  const wrapRatio = wrapRect.width / wrapRect.height;
+  const natRatio = natW / natH;
+  let w, h, left, top;
+  if (natRatio < wrapRatio) {
+    h = wrapRect.height;
+    w = h * natRatio;
+    top = wrapRect.top - stageRect.top;
+    left = wrapRect.left - stageRect.left + (wrapRect.width - w) / 2;
+  } else {
+    w = wrapRect.width;
+    h = w / natRatio;
+    left = wrapRect.left - stageRect.left;
+    top = wrapRect.top - stageRect.top + (wrapRect.height - h) / 2;
+  }
+  return { left, top, width: w, height: h, stageW: stageRect.width, stageH: stageRect.height };
+}
+
+function layoutScreensaverChipsAndLines() {
+  if (!dom.ssHoloStage || !dom.ssFloatChips || dom.ssFloatChips.length === 0) return;
+  if (!state.screensaverActive) return;
+
+  const chipsData = SCREENSAVER_HUD_SETS[state.screensaverHudSetIndex % SCREENSAVER_HUD_SETS.length];
+  if (!chipsData) return;
+
+  const box = getRenderedBodyContentBox();
+  if (!box) return;
+
+  const isCompact = window.innerWidth <= 768;
+  const isTablet = window.innerWidth > 768 && window.innerWidth <= 1024;
+  const stageRect = dom.ssHoloStage.getBoundingClientRect();
+
+  // Compute exact anchor position in stage coordinates for each chip
+  const entries = dom.ssFloatChips.map((chipEl, idx) => {
+    const item = chipsData[idx];
+    if (!item) return null;
+    const anchorPct = item.moduleId ? ORGAN_BEACON_POS[item.moduleId] : null;
+    const ax = anchorPct ? box.left + (anchorPct.x / 100) * box.width : null;
+    const ay = anchorPct ? box.top + (anchorPct.y / 100) * box.height : null;
+    const fallbackTop = item.side === "left" ? box.top + box.height * 0.72 : box.top + box.height * 0.70;
+    return { chipEl, item, ax, ay, desiredY: ay !== null ? ay : fallbackTop };
+  }).filter(Boolean);
+
+  // Position chips proportionally on left/right sides with collision avoidance
+  const sideGap = isCompact ? 0 : isTablet ? 4 : -8;
+  const minSep = isCompact ? 8 : 12;
+
+  ["left", "right"].forEach((side) => {
+    const sideEntries = entries
+      .filter((e) => e.item.side === side)
+      .sort((a, b) => a.desiredY - b.desiredY);
+
+    let lastBottom = -Infinity;
+    sideEntries.forEach((e) => {
+      const h = e.chipEl.offsetHeight || (isCompact ? 34 : 52);
+      let top = e.desiredY - h / 2;
+      if (top < 4) top = 4;
+      if (top < lastBottom + minSep) top = lastBottom + minSep;
+      if (top + h > box.stageH - 2) {
+        top = Math.max(4, box.stageH - 2 - h);
+      }
+      e.chipEl.style.top = `${top.toFixed(1)}px`;
+      e.chipEl.style.bottom = "auto";
+      if (side === "left") {
+        e.chipEl.style.left = `${sideGap}px`;
+        e.chipEl.style.right = "auto";
+      } else {
+        e.chipEl.style.right = `${sideGap}px`;
+        e.chipEl.style.left = "auto";
+      }
+      e.chipEl.style.transform = "";
+      lastBottom = top + h;
+    });
+  });
+
+  // Leader lines & organ dots removed to keep the 3D rotating body clean
+  if (dom.ssCalloutLines) {
+    while (dom.ssCalloutLines.firstChild) {
+      dom.ssCalloutLines.removeChild(dom.ssCalloutLines.firstChild);
+    }
+  }
+}
+
 function renderScreensaverHudChips(setIndex, activeModuleId = null, animate = true) {
   if (!dom.ssFloatChips || dom.ssFloatChips.length === 0) return;
   const chips = SCREENSAVER_HUD_SETS[setIndex % SCREENSAVER_HUD_SETS.length];
   if (!chips) return;
 
+  let pending = dom.ssFloatChips.length;
   dom.ssFloatChips.forEach((chipEl, idx) => {
     const item = chips[idx];
-    if (!item) return;
+    if (!item) {
+      pending -= 1;
+      return;
+    }
 
     const applyState = () => {
       const isMatch = Boolean(activeModuleId && item.moduleId === activeModuleId);
@@ -1542,25 +1693,12 @@ function renderScreensaverHudChips(setIndex, activeModuleId = null, animate = tr
         if (item.color === "blue") dot.classList.add("chip-dot--blue");
         if (item.color === "green") dot.classList.add("chip-dot--green");
       }
-      // Position chip at the exact vertical anatomical height of its corresponding organ
-      if (typeof item.topPx === "number" && window.innerWidth > 1024) {
-        chipEl.style.top = `${item.topPx}px`;
-        chipEl.style.bottom = "auto";
-        if (item.side === "left") {
-          chipEl.style.left = "-8px";
-          chipEl.style.right = "auto";
-        } else if (item.side === "right") {
-          chipEl.style.right = "-8px";
-          chipEl.style.left = "auto";
-        }
-      } else {
-        chipEl.style.top = "";
-        chipEl.style.bottom = "";
-        chipEl.style.left = "";
-        chipEl.style.right = "";
-      }
       chipEl.classList.remove("is-swapping");
       applyState();
+      pending -= 1;
+      if (pending <= 0) {
+        requestAnimationFrame(layoutScreensaverChipsAndLines);
+      }
     };
 
     if (!animate) {
@@ -1585,6 +1723,7 @@ function syncActiveHudChipHighlight(activeModuleId) {
     chipEl.classList.toggle("is-active", isMatch);
     chipEl.classList.toggle("is-dimmed", Boolean(activeModuleId) && !isMatch);
   });
+  requestAnimationFrame(layoutScreensaverChipsAndLines);
 }
 
 function renderScreensaverSpotlight() {
@@ -1660,7 +1799,9 @@ function activateScreensaver() {
   syncBackgroundSvgAnimations();
   requestAnimationFrame(() => {
     dom.screensaver.classList.add("is-visible");
+    layoutScreensaverChipsAndLines();
   });
+  setTimeout(layoutScreensaverChipsAndLines, 160);
 
   clearInterval(screensaverIntervalId);
   screensaverIntervalId = setInterval(() => {
@@ -2073,8 +2214,8 @@ function loadVideoAtIndex(idx) {
   cancelVideoEndAutoReturn();
   clearTimeout(videoControlsHideTimerId);
 
-  if (dom.vpBadge) dom.vpBadge.textContent = videoMeta.badge || "PRODUCT DEMO";
-  if (dom.vpTitle) dom.vpTitle.textContent = videoMeta.title || "Product Demo";
+  if (dom.vpBadge) dom.vpBadge.textContent = videoMeta.badge || "PRODUCT";
+  if (dom.vpTitle) dom.vpTitle.textContent = videoMeta.title || "Product Showcase";
   renderVideoPlaylistTabs();
 
   const hasSrc = Boolean(videoMeta.src);
@@ -2892,6 +3033,15 @@ function bindEvents() {
     if (wasMoved) return;
     dismissScreensaver(e);
   });
+
+  // Keep organ-aligned callout leader lines synced on resize/orientation change
+  const relayoutCallouts = () => {
+    if (state.screensaverActive) {
+      requestAnimationFrame(layoutScreensaverChipsAndLines);
+    }
+  };
+  window.addEventListener("resize", relayoutCallouts, { passive: true });
+  window.addEventListener("orientationchange", () => setTimeout(relayoutCallouts, 120), { passive: true });
 
   // Activity listeners to reset 60s idle timer
   ["pointerdown", "touchstart", "keydown", "wheel"].forEach((evtName) => {

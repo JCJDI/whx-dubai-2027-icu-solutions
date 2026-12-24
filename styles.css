@@ -2574,7 +2574,7 @@ body.is-screensaver-open {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 36px 52px;
+  padding: 20px 52px 24px;
   background: #f5f8fc;
   opacity: 0;
   transition: opacity 0.6s ease;
@@ -2661,7 +2661,7 @@ body.is-screensaver-open {
 
 .ss-stage {
   position: relative;
-  z-index: 2;
+  /* No z-index here so mix-blend-mode: multiply on the iOS MP4 body blends cleanly with .ss-backdrop */
   margin: auto 0;
   width: 100%;
   max-width: 1520px;
@@ -2675,7 +2675,9 @@ body.is-screensaver-open {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  align-self: start;
+  gap: 10px;
+  padding-top: 8px;
   text-align: left;
 }
 
@@ -2683,22 +2685,22 @@ body.is-screensaver-open {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 7px;
 }
 
 .ss-logo-img {
-  height: 76px;
+  height: 62px;
   width: auto;
   object-fit: contain;
-  margin-left: -44px;
+  margin-left: -36px;
 }
 
 .ss-badge {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--blue);
-  padding: 6px 16px;
+  padding: 4px 13px;
   border-radius: 999px;
   background: rgba(239, 246, 255, 0.88);
   border: 1px solid rgba(21, 101, 192, 0.22);
@@ -2707,16 +2709,16 @@ body.is-screensaver-open {
 
 .ss-title {
   margin: 0;
-  font-size: clamp(26px, 2.65vw, 39px);
+  font-size: clamp(24px, 2.45vw, 35px);
   font-weight: 800;
   letter-spacing: 0.015em;
   color: var(--text-primary);
-  line-height: 1.14;
+  line-height: 1.12;
 }
 
 .ss-subtitle {
-  margin: 0 0 18px 0;
-  font-size: clamp(17px, 1.5vw, 22px);
+  margin: 0 0 3.5em 0;
+  font-size: clamp(16px, 1.38vw, 20px);
   color: var(--orange);
   font-weight: 700;
 }
@@ -2724,8 +2726,8 @@ body.is-screensaver-open {
 .ss-spotlight {
   width: 100%;
   max-width: 680px;
-  height: 292px;
-  padding: 20px 24px 18px;
+  height: 274px;
+  padding: 18px 22px 16px;
   border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
@@ -3032,7 +3034,12 @@ body.is-screensaver-open {
   background: #ffffff;
 }
 
-/* 3D Rotating Transparent WebM Human Body */
+/* 3D Rotating Transparent WebM / Apple-Compatible H.264 MP4 Human Body */
+.ss-body-3d-wrap.is-mp4-multiply {
+  mix-blend-mode: multiply;
+  background: transparent;
+}
+
 .ss-body-3d-video {
   position: relative;
   z-index: 2;
@@ -3043,12 +3050,26 @@ body.is-screensaver-open {
   pointer-events: none;
 }
 
+.ss-body-3d-video.is-mp4-multiply {
+  mix-blend-mode: multiply;
+  /* Push near-white (253,253,253) frames cleanly to transparent pure #FFFFFF */
+  filter: brightness(1.015) contrast(1.028);
+}
+
 .ss-body-3d-video[hidden] {
   display: none;
 }
 
-.ss-body-3d-img.is-webm-active {
+.ss-body-3d-img.is-webm-active,
+.ss-body-3d-img.is-video-active {
   display: none;
+}
+
+/* Dynamic organ leader lines, beacon circle & chip dots hidden per clean-body design */
+.ss-callout-lines,
+.ss-organ-beacon,
+.ss-float-chip .chip-dot {
+  display: none !important;
 }
 
 /* Fullscreen Loop Playlist Settings Modal */
@@ -3694,8 +3715,8 @@ body.is-screensaver-open {
   border: 1px solid rgba(255, 255, 255, 0.98);
   box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12), inset 0 1px 0 #ffffff;
   white-space: nowrap;
-  animation: hudFloat 5s ease-in-out infinite;
-  transition: opacity 0.35s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.42s ease, background 0.35s ease;
+  animation: none;
+  transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.38s ease, background 0.35s ease;
 }
 
 .ss-float-chip.is-dimmed {
@@ -3713,7 +3734,8 @@ body.is-screensaver-open {
     0 22px 48px rgba(15, 23, 42, 0.14),
     0 6px 16px rgba(15, 23, 42, 0.06),
     inset 0 1px 0 #ffffff;
-  animation: hudFloatActive 3.2s ease-in-out infinite;
+  transform: scale(1.1);
+  animation: none;
 }
 
 .ss-float-chip.is-active .chip-title {
@@ -3796,7 +3818,7 @@ body.is-screensaver-open {
   }
 
   .ss-stage {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
 
@@ -3852,6 +3874,29 @@ body.is-screensaver-open {
    ========================================================================== */
 
 @media (max-width: 1360px) {
+  .ss-demo-card {
+    padding: 6px 8px;
+    gap: 7px;
+  }
+
+  .ss-demo-thumb {
+    width: 36px;
+    height: 42px;
+  }
+
+  .ss-demo-name {
+    font-size: 11px;
+  }
+
+  .ss-demo-sub {
+    font-size: 9.5px;
+  }
+
+  .ss-demo-play {
+    width: 20px;
+    height: 20px;
+  }
+
   .top-bar {
     gap: 14px;
     padding: 10px 20px;
@@ -4201,9 +4246,12 @@ body.is-screensaver-open {
     box-shadow: 0 2px 8px rgba(235, 110, 31, 0.14);
   }
 
-  .anatomy-stage,
-  .ss-holo-stage {
+  .anatomy-stage {
     isolation: isolate;
+  }
+
+  .ss-holo-stage {
+    isolation: auto;
   }
 
   .ss-light-cone,
@@ -4572,32 +4620,34 @@ body.is-screensaver-open {
     background: #ffffff;
   }
 
-  /* Fix mobile home 3D body chip overlap -> crisp 2x2 grid below the 3D body */
+  /* Mobile home 3D body stage: proportional flanking labels with exact SVG organ leader lines */
   .ss-holo-stage {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 8px;
-    height: auto;
-    max-width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 332px;
+    max-width: 420px;
+    margin: 0 auto;
     overflow: visible;
-    padding-bottom: 6px;
+    padding: 0;
   }
 
   .ss-hud-rings {
-    top: 10px;
+    top: 18px;
     left: 50%;
     transform: translateX(-50%);
-    width: 252px;
-    height: 252px;
+    width: 280px;
+    height: 280px;
   }
 
   .ss-floor-grid {
-    top: 148px;
+    top: 182px;
     bottom: auto;
     left: 50%;
     transform: translateX(-50%) perspective(760px) rotateX(74deg);
-    width: 290px;
+    width: 310px;
     height: 150px;
   }
 
@@ -4605,7 +4655,7 @@ body.is-screensaver-open {
   .ss-body-depth-aura {
     top: 24px;
     bottom: auto;
-    height: 240px;
+    height: 286px;
   }
 
   .ss-pedestal,
@@ -4618,26 +4668,26 @@ body.is-screensaver-open {
   }
 
   .ss-pedestal--outer {
-    top: 222px;
-    width: 240px;
+    top: 268px;
+    width: 250px;
     height: 60px;
   }
 
   .ss-pedestal {
-    top: 226px;
-    width: 198px;
+    top: 272px;
+    width: 206px;
     height: 50px;
   }
 
   .ss-pedestal--core {
-    top: 234px;
-    width: 132px;
+    top: 280px;
+    width: 138px;
     height: 34px;
   }
 
   .ss-foot-shadow {
-    top: 244px;
-    width: 118px;
+    top: 290px;
+    width: 122px;
     height: 20px;
   }
 
@@ -4647,57 +4697,73 @@ body.is-screensaver-open {
     left: 50%;
     right: auto;
     transform: translateX(-50%);
-    width: 268px;
-    height: 268px;
+    width: 294px;
+    height: 316px;
   }
 
   .ss-body-3d-wrap {
-    grid-column: 1 / -1;
-    height: 264px;
-    margin: 0 auto 20px;
+    height: 316px;
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+    align-self: flex-start;
   }
 
   .ss-gyro-ring--1 {
-    width: 210px;
-    height: 210px;
+    width: 220px;
+    height: 220px;
   }
 
   .ss-gyro-ring--2 {
-    width: 185px;
-    height: 185px;
+    width: 192px;
+    height: 192px;
   }
 
   .ss-float-chip {
-    position: static !important;
-    width: 100%;
-    max-width: none;
-    transform: none !important;
-    animation: none !important;
-    opacity: 1 !important;
-    padding: 8px 9px;
-    gap: 7px;
+    position: absolute;
+    width: auto;
+    max-width: 112px;
+    padding: 5px 6px;
+    gap: 4px;
+    border-radius: 10px;
     white-space: normal;
     align-items: flex-start;
+    animation: none !important;
+    transform: none;
+    z-index: 8;
+  }
+
+  .ss-float-chip .chip-dot {
+    width: 6px;
+    height: 6px;
+    margin-top: 3px;
+    flex-shrink: 0;
   }
 
   .ss-float-chip .chip-title {
-    font-size: 9.5px;
-    line-height: 1.25;
+    font-size: 8.5px;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
   }
 
   .ss-float-chip .chip-sub {
-    font-size: 9.5px;
-    line-height: 1.25;
+    font-size: 7.5px;
+    line-height: 1.18;
+    display: block;
   }
 
   .ss-float-chip.is-dimmed {
-    opacity: 0.72 !important;
+    opacity: 0.62;
   }
 
   .ss-float-chip.is-active {
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1) !important;
-    border-color: rgba(235, 110, 31, 0.35) !important;
-    background: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+    border-color: rgba(235, 110, 31, 0.45);
+    background: rgba(255, 255, 255, 0.98);
+    transform: scale(1.03);
+  }
+
+  .ss-callout-line {
+    stroke-width: 1.2;
   }
 
   /* Fix mobile module card subtitle ellipsis truncation */
