@@ -700,6 +700,9 @@ const state = {
   videoIndex: 0,
   videoAspectRatio: 16 / 9,
   videoOpenedAt: 0,
+  loopCarouselOpen: false,
+  loopCarouselPlaylist: [],
+  loopCarouselIndex: 0,
   screensaverActive: false,
   screensaverIndex: 0,
   screensaverHudSetIndex: 0
@@ -833,7 +836,26 @@ const dom = {
 
   screensaver: document.getElementById("screensaver"),
   ssOrganBeacon: document.getElementById("ss-organ-beacon"),
+  ssBody3dVideo: document.getElementById("ss-body-3d-video"),
+  ssBody3dImg: document.getElementById("ss-body-3d-img"),
   ssFloatChips: Array.from(document.querySelectorAll(".ss-float-chip")),
+
+  btnSsSettings: document.getElementById("btn-ss-settings"),
+  ssLoopModal: document.getElementById("ss-loop-modal"),
+  ssLoopClose: document.getElementById("ss-loop-close"),
+  ssLoopCancel: document.getElementById("btn-loop-cancel"),
+  ssLoopStart: document.getElementById("btn-loop-start"),
+  ssLoopList: document.getElementById("ss-loop-list"),
+  ssLoopCount: document.getElementById("ss-loop-count"),
+  btnLoopSelectAll: document.getElementById("btn-loop-select-all"),
+  btnLoopClear: document.getElementById("btn-loop-clear"),
+
+  lcOverlay: document.getElementById("loop-carousel-overlay"),
+  lcVideo: document.getElementById("lc-video"),
+  lcHud: document.getElementById("lc-hud"),
+  lcStatus: document.getElementById("lc-status"),
+  lcNextBtn: document.getElementById("lc-next-btn"),
+  lcExitBtn: document.getElementById("lc-exit-btn"),
   ssSpotlight: document.getElementById("ss-spotlight"),
   ssModIndex: document.getElementById("ss-mod-index"),
   ssModHero: document.getElementById("ss-mod-hero"),
@@ -1035,12 +1057,67 @@ function syncBackgroundSvgAnimations() {
   ["ss-orbit-back", "ss-orbit-front"].forEach((id) => {
     const svg = document.getElementById(id);
     if (!svg || typeof svg.pauseAnimations !== "function") return;
-    const runSs = state.screensaverActive && !state.videoOpen;
+    const runSs = state.screensaverActive && !state.videoOpen && !state.loopCarouselOpen;
     try {
       if (runSs) svg.unpauseAnimations();
       else svg.pauseAnimations();
     } catch (_) {}
   });
+  syncBody3dWebmPlayback();
+}
+
+/* ============================================================================
+ * 3D ROTATING TRANSPARENT WEBM BODY (WITH SAFARI / iOS PNG FALLBACK)
+ * ============================================================================ */
+
+let body3dWebmChecked = false;
+let body3dWebmSupported = false;
+
+function canUseTransparentWebm() {
+  if (body3dWebmChecked) return body3dWebmSupported;
+  body3dWebmChecked = true;
+  if (!dom.ssBody3dVideo) return false;
+  const ua = navigator.userAgent || "";
+  const isIOS = /iP(ad|hone|od)/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isSafari = /Safari/i.test(ua) && !/Chrome|Chromium|Edg|OPR|Firefox|Android/i.test(ua);
+  if (isIOS || isSafari) {
+    body3dWebmSupported = false;
+    return false;
+  }
+  const support = dom.ssBody3dVideo.canPlayType('video/webm; codecs="vp9"');
+  body3dWebmSupported = support === "probably" || support === "maybe";
+  return body3dWebmSupported;
+}
+
+function initBody3dWebm() {
+  if (!dom.ssBody3dVideo || !canUseTransparentWebm()) return;
+  dom.ssBody3dVideo.addEventListener("loadeddata", () => {
+    dom.ssBody3dVideo.hidden = false;
+    if (dom.ssBody3dImg) dom.ssBody3dImg.classList.add("is-webm-active");
+  });
+  dom.ssBody3dVideo.addEventListener("error", () => {
+    body3dWebmSupported = false;
+    dom.ssBody3dVideo.hidden = true;
+    if (dom.ssBody3dImg) dom.ssBody3dImg.classList.remove("is-webm-active");
+  });
+  dom.ssBody3dVideo.muted = true;
+  dom.ssBody3dVideo.loop = true;
+  dom.ssBody3dVideo.src = "./assets/videos/glass-body-rotation-alpha.webm";
+}
+
+function syncBody3dWebmPlayback() {
+  if (!dom.ssBody3dVideo || !body3dWebmSupported) return;
+  const shouldPlay = state.screensaverActive && !state.videoOpen && !state.loopCarouselOpen;
+  if (shouldPlay) {
+    const p = dom.ssBody3dVideo.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {});
+    }
+  } else {
+    try {
+      dom.ssBody3dVideo.pause();
+    } catch (_) {}
+  }
 }
 
 function switchView(viewName) {
@@ -1470,10 +1547,10 @@ function renderScreensaverHudChips(setIndex, activeModuleId = null, animate = tr
         chipEl.style.top = `${item.topPx}px`;
         chipEl.style.bottom = "auto";
         if (item.side === "left") {
-          chipEl.style.left = "-34px";
+          chipEl.style.left = "-8px";
           chipEl.style.right = "auto";
         } else if (item.side === "right") {
-          chipEl.style.right = "-34px";
+          chipEl.style.right = "-8px";
           chipEl.style.left = "auto";
         }
       } else {
@@ -1622,9 +1699,210 @@ function dismissScreensaver(event) {
 
 function resetIdleTimer() {
   clearTimeout(idleTimerId);
-  if (!state.screensaverActive && !state.videoOpen) {
+  if (!state.screensaverActive && !state.videoOpen && !state.loopCarouselOpen) {
     idleTimerId = setTimeout(activateScreensaver, EXHIBITION_CONFIG.idleTimeoutMs);
   }
+}
+
+/* ============================================================================
+ * FULLSCREEN SEAMLESS MULTI-ITEM LOOP CAROUSEL (1 → 2 → 3 → 1 …)
+ * ============================================================================ */
+
+const LOOP_STORAGE_KEY = "blt_loop_playlist_v1";
+let lcHudHideTimerId = null;
+
+function getAvailableLoopLibrary() {
+  const items = [];
+  const pushFrom = (source, fallbackThumb, fallbackCategory, idPrefix) => {
+    const vids = getDemoVideos(source);
+    vids.forEach((v, idx) => {
+      if (!v || !v.src) return;
+      items.push({
+        id: `${idPrefix}-${idx}`,
+        src: v.src,
+        name: v.title || source.title || "Product Showcase",
+        shortName: v.tabLabel ? `${source.shortTitle || source.title} · ${v.tabLabel}` : (source.shortTitle || source.title || v.title),
+        category: fallbackCategory,
+        thumb: fallbackThumb
+      });
+    });
+  };
+  const c100 = getModuleById("diagnostic-gases");
+  if (c100) pushFrom({ ...c100, shortTitle: "BioView C100" }, "./assets/wf-icon-c100.png", "Airway Scope", "c100");
+  const bf = WORKFLOW_NODES.biofusion;
+  if (bf) pushFrom({ ...bf, shortTitle: "BioFusion P/S/M" }, "./assets/wf-icon-biofusion.png?v=4", "Infusion Pumps", "biofusion");
+  const cms = WORKFLOW_NODES["central-station"];
+  if (cms) pushFrom({ ...cms, shortTitle: "BioVision CMS" }, "./assets/wf-icon-central.png?v=4", "Central Station", "cms");
+  return items;
+}
+
+function loadSavedLoopSelection(library) {
+  try {
+    const raw = localStorage.getItem(LOOP_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        const valid = parsed.filter((id) => library.some((it) => it.id === id));
+        if (valid.length > 0) return new Set(valid);
+      }
+    }
+  } catch (_) {}
+  return new Set(library.map((it) => it.id));
+}
+
+function saveLoopSelection(selectedSet) {
+  try {
+    localStorage.setItem(LOOP_STORAGE_KEY, JSON.stringify(Array.from(selectedSet)));
+  } catch (_) {}
+}
+
+function syncLoopModalCount() {
+  if (!dom.ssLoopList || !dom.ssLoopCount || !dom.ssLoopStart) return;
+  const checked = dom.ssLoopList.querySelectorAll('input[type="checkbox"]:checked').length;
+  dom.ssLoopCount.textContent = `${checked} selected`;
+  dom.ssLoopStart.disabled = checked === 0;
+}
+
+function openLoopSettingsModal() {
+  if (!dom.ssLoopModal || !dom.ssLoopList) return;
+  const library = getAvailableLoopLibrary();
+  const saved = loadSavedLoopSelection(library);
+  dom.ssLoopList.innerHTML = "";
+  library.forEach((item) => {
+    const row = document.createElement("label");
+    row.className = "ss-loop-item";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.value = item.id;
+    cb.checked = saved.has(item.id);
+    cb.addEventListener("change", () => {
+      row.classList.toggle("is-checked", cb.checked);
+      syncLoopModalCount();
+    });
+    row.classList.toggle("is-checked", cb.checked);
+
+    const thumb = document.createElement("span");
+    thumb.className = "ss-loop-item-thumb";
+    const img = document.createElement("img");
+    img.src = item.thumb;
+    img.alt = "";
+    thumb.appendChild(img);
+
+    const meta = document.createElement("span");
+    meta.className = "ss-loop-item-meta";
+    const nameEl = document.createElement("strong");
+    nameEl.textContent = item.shortName;
+    const catEl = document.createElement("span");
+    catEl.textContent = item.category;
+    meta.appendChild(nameEl);
+    meta.appendChild(catEl);
+
+    const check = document.createElement("span");
+    check.className = "ss-loop-check";
+    check.setAttribute("aria-hidden", "true");
+
+    row.appendChild(cb);
+    row.appendChild(thumb);
+    row.appendChild(meta);
+    row.appendChild(check);
+    dom.ssLoopList.appendChild(row);
+  });
+  syncLoopModalCount();
+  dom.ssLoopModal.hidden = false;
+}
+
+function closeLoopSettingsModal() {
+  if (!dom.ssLoopModal) return;
+  dom.ssLoopModal.hidden = true;
+}
+
+function showLoopHudTemporarily(ms = 2400) {
+  if (!dom.lcOverlay || !state.loopCarouselOpen) return;
+  dom.lcOverlay.classList.add("is-hud-visible");
+  clearTimeout(lcHudHideTimerId);
+  lcHudHideTimerId = setTimeout(() => {
+    if (dom.lcOverlay) dom.lcOverlay.classList.remove("is-hud-visible");
+  }, ms);
+}
+
+function playLoopCarouselIndex(idx) {
+  if (!dom.lcVideo || !state.loopCarouselOpen) return;
+  const list = state.loopCarouselPlaylist;
+  if (!list || list.length === 0) return;
+  const wrapped = ((idx % list.length) + list.length) % list.length;
+  state.loopCarouselIndex = wrapped;
+  const item = list[wrapped];
+  if (dom.lcStatus) {
+    dom.lcStatus.textContent = `${wrapped + 1} / ${list.length} · ${item.shortName}`;
+  }
+  dom.lcVideo.loop = list.length === 1;
+  dom.lcVideo.muted = false;
+  dom.lcVideo.src = item.src;
+  dom.lcVideo.load();
+  const p = dom.lcVideo.play();
+  if (p && typeof p.catch === "function") {
+    p.catch(() => {
+      if (!state.loopCarouselOpen) return;
+      dom.lcVideo.muted = true;
+      dom.lcVideo.play().catch(() => {});
+    });
+  }
+}
+
+function startLoopCarouselFromModal() {
+  if (!dom.ssLoopList || !dom.lcOverlay || !dom.lcVideo) return;
+  const library = getAvailableLoopLibrary();
+  const chosenIds = Array.from(dom.ssLoopList.querySelectorAll('input[type="checkbox"]:checked')).map((el) => el.value);
+  if (chosenIds.length === 0) return;
+  saveLoopSelection(new Set(chosenIds));
+  const playlist = library.filter((it) => chosenIds.includes(it.id));
+  closeLoopSettingsModal();
+
+  state.loopCarouselOpen = true;
+  state.loopCarouselPlaylist = playlist;
+  state.loopCarouselIndex = 0;
+  clearTimeout(idleTimerId);
+  clearTimeout(lcHudHideTimerId);
+
+  dom.lcOverlay.hidden = false;
+  dom.lcOverlay.classList.remove("is-hud-visible");
+  document.body.classList.add("is-video-open", "is-video-fs");
+  syncBackgroundSvgAnimations();
+
+  try {
+    if (dom.lcOverlay.requestFullscreen) {
+      dom.lcOverlay.requestFullscreen().catch(() => {});
+    } else if (dom.lcOverlay.webkitRequestFullscreen) {
+      dom.lcOverlay.webkitRequestFullscreen();
+    }
+  } catch (_) {}
+
+  playLoopCarouselIndex(0);
+}
+
+function stopLoopCarousel() {
+  if (!state.loopCarouselOpen || !dom.lcOverlay || !dom.lcVideo) return;
+  if (getFullscreenElement() === dom.lcOverlay) {
+    try {
+      if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    } catch (_) {}
+  }
+  clearTimeout(lcHudHideTimerId);
+  dom.lcVideo.pause();
+  dom.lcVideo.removeAttribute("src");
+  dom.lcVideo.load();
+  state.loopCarouselOpen = false;
+  state.loopCarouselPlaylist = [];
+  state.loopCarouselIndex = 0;
+  dom.lcOverlay.classList.remove("is-hud-visible");
+  dom.lcOverlay.hidden = true;
+  document.body.classList.remove("is-video-open", "is-video-fs");
+  syncBackgroundSvgAnimations();
+  resetIdleTimer();
 }
 
 /* ============================================================================
@@ -1935,8 +2213,11 @@ function closeVideoPlayer() {
   if (dom.vpPlaceholder) dom.vpPlaceholder.hidden = true;
   dom.videoModal.classList.remove("is-fullscreen", "is-controls-visible", "is-paused", "is-placeholder");
   dom.videoModal.hidden = true;
-  document.documentElement.classList.remove("is-screensaver-open");
-  document.body.classList.remove("is-screensaver-open", "is-video-open", "is-video-fs");
+  if (!state.screensaverActive) {
+    document.documentElement.classList.remove("is-screensaver-open");
+    document.body.classList.remove("is-screensaver-open");
+  }
+  document.body.classList.remove("is-video-open", "is-video-fs");
   syncVideoFullscreenUI();
   syncBackgroundSvgAnimations();
   resetIdleTimer();
@@ -2442,6 +2723,14 @@ function bindEvents() {
       }
     }
     if (e.key === "Escape") {
+      if (state.loopCarouselOpen) {
+        stopLoopCarousel();
+        return;
+      }
+      if (dom.ssLoopModal && !dom.ssLoopModal.hidden) {
+        closeLoopSettingsModal();
+        return;
+      }
       if (state.videoOpen) {
         closeVideoPlayer();
         return;
@@ -2452,6 +2741,100 @@ function bindEvents() {
       if (dom.qrQuickModal && !dom.qrQuickModal.hidden) closeQuickQrModal();
     }
   });
+
+  // Home screen compact 3-product quick-demo strip (C100 -> BioFusion -> BioVision CMS)
+  document.querySelectorAll("[data-ss-demo-module]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const modId = btn.getAttribute("data-ss-demo-module");
+      const vids = getDemoVideos(getModuleById(modId));
+      if (vids.length > 0) openVideoPlayer(vids, 0);
+    });
+  });
+  document.querySelectorAll("[data-ss-demo-wf]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const wfId = btn.getAttribute("data-ss-demo-wf");
+      const vids = getDemoVideos(WORKFLOW_NODES[wfId]);
+      if (vids.length > 0) openVideoPlayer(vids, 0);
+    });
+  });
+
+  // Home screen bottom-right loop playlist settings gear
+  if (dom.btnSsSettings) {
+    dom.btnSsSettings.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openLoopSettingsModal();
+    });
+  }
+  if (dom.ssLoopClose) dom.ssLoopClose.addEventListener("click", closeLoopSettingsModal);
+  if (dom.ssLoopCancel) dom.ssLoopCancel.addEventListener("click", closeLoopSettingsModal);
+  if (dom.ssLoopModal) {
+    dom.ssLoopModal.addEventListener("click", (e) => {
+      if (e.target === dom.ssLoopModal) closeLoopSettingsModal();
+    });
+  }
+  if (dom.btnLoopSelectAll) {
+    dom.btnLoopSelectAll.addEventListener("click", () => {
+      if (!dom.ssLoopList) return;
+      dom.ssLoopList.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.checked = true;
+        const row = cb.closest(".ss-loop-item");
+        if (row) row.classList.add("is-checked");
+      });
+      syncLoopModalCount();
+    });
+  }
+  if (dom.btnLoopClear) {
+    dom.btnLoopClear.addEventListener("click", () => {
+      if (!dom.ssLoopList) return;
+      dom.ssLoopList.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.checked = false;
+        const row = cb.closest(".ss-loop-item");
+        if (row) row.classList.remove("is-checked");
+      });
+      syncLoopModalCount();
+    });
+  }
+  if (dom.ssLoopStart) dom.ssLoopStart.addEventListener("click", startLoopCarouselFromModal);
+
+  // Fullscreen seamless loop overlay events (zero UI until tap/move)
+  if (dom.lcVideo) {
+    dom.lcVideo.addEventListener("ended", () => {
+      if (!state.loopCarouselOpen) return;
+      playLoopCarouselIndex(state.loopCarouselIndex + 1);
+    });
+  }
+  if (dom.lcOverlay) {
+    dom.lcOverlay.addEventListener("click", (e) => {
+      if (e.target.closest && e.target.closest(".lc-hud")) return;
+      if (dom.lcOverlay.classList.contains("is-hud-visible")) {
+        clearTimeout(lcHudHideTimerId);
+        dom.lcOverlay.classList.remove("is-hud-visible");
+      } else {
+        showLoopHudTemporarily(2600);
+      }
+    });
+    dom.lcOverlay.addEventListener("mousemove", (e) => {
+      if (!state.loopCarouselOpen) return;
+      if (Math.abs(e.movementX) > 0 || Math.abs(e.movementY) > 0) {
+        showLoopHudTemporarily(2400);
+      }
+    });
+  }
+  if (dom.lcNextBtn) {
+    dom.lcNextBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      playLoopCarouselIndex(state.loopCarouselIndex + 1);
+      showLoopHudTemporarily(2600);
+    });
+  }
+  if (dom.lcExitBtn) {
+    dom.lcExitBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stopLoopCarousel();
+    });
+  }
 
   // Allow vertical scrolling on screensaver; dismiss only on an explicit tap/click
   dom.screensaver.addEventListener(
@@ -2495,6 +2878,13 @@ function bindEvents() {
     { passive: true }
   );
   dom.screensaver.addEventListener("click", (e) => {
+    if (
+      e.target &&
+      e.target.closest &&
+      e.target.closest(".ss-demo-strip, .ss-demo-card, .ss-corner-dock, #btn-ss-settings")
+    ) {
+      return;
+    }
     const scrollDelta = Math.abs(dom.screensaver.scrollTop - ssGesture.scrollTop);
     const wasMoved = ssGesture.moved || (ssGesture.active && scrollDelta > 6);
     ssGesture.active = false;
@@ -2522,6 +2912,7 @@ function init() {
   renderRenalChainGrid();
   selectModule(state.activeModuleId, true);
   selectWorkflowNode(state.activeWorkflowId, true);
+  initBody3dWebm();
   bindEvents();
   resetIdleTimer();
 
